@@ -56,7 +56,7 @@ const svg = `
   <text x="${PAD}" y="522" font-family="Geist" font-size="22" fill="${FG}" letter-spacing="0.01em">self-hosted infrastructure.</text>
 
   {/* Right column: bottom-aligned practice lines. */}
-  <text x="${DIVIDER + 24}" y="478" font-family="Geist" font-size="17" fill="${FG}">SVP, Software,</text>
+  <text x="${DIVIDER + 24}" y="478" font-family="Geist" font-size="17" fill="${FG}">Head of Software,</text>
   <text x="${DIVIDER + 24}" y="504" font-family="Geist" font-size="17" fill="${FG}">Orca Systems.</text>
   <text x="${DIVIDER + 24}" y="530" font-family="Geist" font-size="17" fill="${FG_2}">Based in the United Kingdom.</text>
 </svg>

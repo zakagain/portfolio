@@ -10,7 +10,7 @@ const SSR = join(ROOT, 'dist-ssr')
 const SITE_URL = 'https://zakariyakhalid.com'
 const SITE_NAME = 'Zakariya Khalid'
 const DEFAULT_DESCRIPTION =
-  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Senior Vice President of Software at Orca Systems.'
+  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Head of Software at Orca Systems.'
 
 const ROUTES = [
   { path: '/', title: null, description: DEFAULT_DESCRIPTION },

@@ -79,7 +79,7 @@ export const hero = {
   statement: 'I build fast interfaces, full‑stack web apps and self‑hosted infrastructure.',
   abstract: [
     'An independent design engineer based in the United Kingdom.',
-    'Currently Senior Vice President of Software at Orca Systems.',
+    'Currently Head of Software at Orca Systems.',
     'One person, full stack — interface to infrastructure.',
   ],
   jump: { label: 'View Selected Index', to: '/work' },
@@ -172,7 +172,7 @@ export const projects: Project[] = [
 
 export const experience: Experience[] = [
   {
-    role: 'Senior Vice President of Software',
+    role: 'Head of Software',
     organisation: 'Orca Systems',
     link: {
       label: 'Orca Servers',
@@ -181,7 +181,7 @@ export const experience: Experience[] = [
     },
     start: '2026',
     summary:
-      'Early stages. Joined Orca Systems (https://orcaservers.com) as Senior Vice President of Software.',
+      'Early stages. Joined Orca Systems (https://orcaservers.com) as Head of Software.',
   },
 ]
 

@@ -5,7 +5,7 @@ const SITE_URL = 'https://zakariyakhalid.com'
 const SITE_NAME = profile.name
 
 const DEFAULT_DESCRIPTION =
-  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Senior Vice President of Software at Orca Systems.'
+  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Head of Software at Orca Systems.'
 
 export { DEFAULT_DESCRIPTION }
 

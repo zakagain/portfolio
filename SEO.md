@@ -5,7 +5,7 @@
 - Single `<h1>` containing the full name: `Zakariya Khalid` (the masthead name
   on the home route; interior pages use their own page title).
 - The hero abstract states the full name + identity:
-  "Zakariya Khalid, an independent design engineer based in the UK. Currently Senior Vice President of Software at Orca Systems…"
+  "Zakariya Khalid, an independent design engineer based in the UK. Currently Head of Software at Orca Systems…"
 - Meta description names the full name and disambiguates by role/location.
 - Canonical URL per route via `usePageMeta`.
 
