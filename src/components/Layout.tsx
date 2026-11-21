@@ -1,13 +1,10 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { useTheme } from '../hooks/useTheme'
 import { Footer } from './Footer'
-import { GridBackground } from './GridBackground'
 import { Nav } from './Nav'
 
-/** Persistent chrome: nav, grid backdrop and footer wrap every route. */
+/** Persistent chrome: nav and footer wrap every route. */
 export function Layout() {
-  const { theme, toggleTheme } = useTheme()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -21,10 +18,16 @@ export function Layout() {
         Skip to content
       </a>
 
-      <Nav theme={theme} onToggleTheme={toggleTheme} />
-      <GridBackground />
+      <Nav />
 
-      <main id="main" className="page">
+      {/* The home route leads with the name, so it sits closer to the nav than
+          the standard section rhythm would put it. Keying by path remounts the
+          route on navigation and replays the fade/settle; the nav stays put. */}
+      <main
+        id="main"
+        key={pathname}
+        className={`page${pathname === '/' ? ' page--masthead' : ''}`}
+      >
         <Outlet />
       </main>
 

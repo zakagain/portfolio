@@ -43,7 +43,10 @@ export type SocialLink = Link & {
 
 export const profile = {
   name: 'Zakariya Khalid',
-  role: 'Chief Operating Officer at Orca Systems',
+  /** Standalone title, used in document titles and meta descriptions. */
+  role: 'Design Engineer // Independent Developer',
+  /** The same title folded into running prose, used in page copy. */
+  descriptor: 'Independent Design Engineer',
   location: 'United Kingdom',
   email: 'hello@zakariyakhalid.com',
   resumeUrl: '/resume.pdf',
@@ -62,16 +65,29 @@ export const socials: SocialLink[] = [
 /** Drives the nav bar and the routes in `App.tsx`. */
 export const navLinks = [
   { to: '/work', label: 'Work' },
-  { to: '/about', label: 'About' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/experience', label: 'Experience' },
+  { to: '/capabilities', label: 'Capabilities' },
   { to: '/contact', label: 'Contact' },
 ] as const
 
-export const about = {
-  heading: 'About',
+/**
+ * The hero: a statement on the left, a three-line abstract on the right.
+ * The lines are separate so the abstract keeps its editorial shape.
+ */
+export const hero = {
+  // The hyphens are non-breaking (U+2011): the statement is set huge and
+  // balanced, and "full-stack" must never split across two lines.
+  statement: 'I build fast interfaces, full‑stack web apps and self‑hosted infrastructure.',
+  abstract: [
+    'An independent design engineer based in the United Kingdom.',
+    'Currently Senior Vice President of Software at Orca Systems.',
+    'One person, full stack — interface to infrastructure.',
+  ],
+  jump: { label: 'View Selected Index', to: '/work' },
+} as const
+
+export const bio = {
   paragraphs: [
-    "I'm Zak, a developer based in the UK with a strong focus on web development and self-hosted infrastructure. I enjoy building clean, functional tools and exploring how systems work from the code up. I'm very interested in web design. ",
+    "I'm Zakariya Khalid, an independent design engineer based in the UK with a strong focus on web development and self-hosted infrastructure. I enjoy building clean, functional tools and exploring how systems work from the code up. I'm very interested in web design. ",
   ],
   facts: [
     { label: 'Based in', value: profile.location },
@@ -100,6 +116,7 @@ export const projects: Project[] = [
   {
     id: 'config-journal',
     title: 'Config Journal',
+    summary: 'A personal blog for notes, writing and whatever else needs a home.',
     tech: ['TypeScript', 'JavaScript'],
     status: 'live',
     links: [
@@ -110,6 +127,7 @@ export const projects: Project[] = [
   {
     id: 'mac-space-period',
     title: 'Mac Space Period',
+    summary: 'Jump between macOS Spaces from a single hotkey.',
     tech: ['AutoHotkey v2'],
     status: 'live',
     links: [
@@ -120,6 +138,7 @@ export const projects: Project[] = [
   {
     id: 'finance-app',
     title: 'Finance App',
+    summary: 'Track what you spend and see where it actually goes.',
     tech: ['TypeScript', 'CSS'],
     status: 'live',
     links: [
@@ -130,6 +149,7 @@ export const projects: Project[] = [
   {
     id: 'icao-lookup',
     title: 'ICAO Lookup',
+    summary: 'Look up an airport by its ICAO code in seconds.',
     tech: ['HTML', 'CSS'],
     status: 'live',
     links: [
@@ -137,11 +157,22 @@ export const projects: Project[] = [
       { label: 'Source', href: 'https://github.com/zakagain/ICAO_lookup', external: true },
     ],
   },
+  {
+    id: 'hz',
+    title: 'Hz',
+    summary: 'Restorative audio therapy, for slowing down and starting again.',
+    tech: ['React', 'TypeScript', 'JavaScript'],
+    status: 'live',
+    links: [
+      { label: 'Live site', href: 'https://zakagain.github.io/hz', external: true },
+      { label: 'Source', href: 'https://github.com/zakagain/hz', external: true },
+    ],
+  },
 ]
 
 export const experience: Experience[] = [
   {
-    role: 'Chief Operating Officer',
+    role: 'Senior Vice President of Software',
     organisation: 'Orca Systems',
     link: {
       label: 'Orca Servers',
@@ -150,7 +181,7 @@ export const experience: Experience[] = [
     },
     start: '2026',
     summary:
-      'Early stages. Joined Orca Systems (https://orcaservers.com) as Chief Operating Officer.',
+      'Early stages. Joined Orca Systems (https://orcaservers.com) as Senior Vice President of Software.',
   },
 ]
 
@@ -189,8 +220,7 @@ export const skills: SkillGroup[] = [
 export const metrics = [
   {
     value: String(projects.filter((project) => project.status === 'live').length).padStart(2, '0'),
-    label: 'live projects',
+    label: 'Live projects',
   },
-  { value: '∞', label: 'random stuff, hoping it works' },
   { value: '2026', label: 'Joined Orca Systems' },
 ]

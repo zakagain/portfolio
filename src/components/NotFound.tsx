@@ -13,7 +13,7 @@ const errorLog = [
 const notFoundCode = '404'
 
 export function NotFound() {
-  usePageMeta('Page not found', 'The requested page could not be found.')
+  usePageMeta('Page not found', 'The requested page could not be found.', true)
   const glitchRef = useGlitch<HTMLParagraphElement>()
 
   return (

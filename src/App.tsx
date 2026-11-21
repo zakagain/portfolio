@@ -1,12 +1,10 @@
-import { Route, Routes } from 'react-router-dom'
-import { About } from './components/About'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { Capabilities } from './components/Capabilities'
 import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
 import { Hero } from './components/Hero'
 import { Layout } from './components/Layout'
 import { NotFound } from './components/NotFound'
 import { Projects } from './components/Projects'
-import { Skills } from './components/Skills'
 
 export default function App() {
   return (
@@ -14,10 +12,13 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Hero />} />
         <Route path="work" element={<Projects />} />
-        <Route path="about" element={<About />} />
-        <Route path="skills" element={<Skills />} />
-        <Route path="experience" element={<Experience />} />
+        <Route path="capabilities" element={<Capabilities />} />
         <Route path="contact" element={<Contact />} />
+        {/* /about was the old person/entity page; it belongs at the root so
+            Google consolidates on / rather than a subpage. */}
+        <Route path="about" element={<Navigate to="/" replace />} />
+        <Route path="skills" element={<Navigate to="/capabilities" replace />} />
+        <Route path="experience" element={<Navigate to="/capabilities" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

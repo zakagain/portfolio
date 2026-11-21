@@ -8,3 +8,17 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# Icons are referenced with a version query (?v=YYYY-MM), so a day is plenty:
+# long enough to absorb repeat visits, short enough that a re-version propagates.
+/favicon.ico
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=86400, must-revalidate

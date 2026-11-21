@@ -1,12 +1,40 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <!-- The icon URLs carry a version parameter: replacing bytes behind a
+         fixed URL leaves Google and browsers serving the old tile for weeks. -->
+    <link rel="icon" href="/favicon.ico?v=2026-11" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2026-11" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2026-11" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#3dffa0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050505" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#a9d4ff" />
+    <script>
+      // Applies the stored theme before first paint so prerendered pages never
+      // flash the wrong colour scheme. First visit follows the system setting;
+      // any toggle choice stored by the user always wins afterwards.
+      try {
+        var stored = localStorage.getItem('portfolio-theme')
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        document.documentElement.dataset.theme = theme
+        // Collapse the media-scoped theme-color pair onto the resolved theme,
+        // so browser chrome matches even when the user toggled manually.
+        var metas = document.querySelectorAll('meta[name="theme-color"]')
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute('content', theme === 'light' ? '#a9d4ff' : '#050505')
+        }
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <link rel="canonical" href="https://zakariyakhalid.com/" />
 
     <!-- Structured data for search engines. Kept static so it is present in the
@@ -15,17 +43,33 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://zakariyakhalid.com/#person",
         "name": "Zakariya Khalid",
+        "givenName": "Zakariya",
+        "familyName": "Khalid",
+        "alternateName": "Zak",
         "url": "https://zakariyakhalid.com/",
-        "jobTitle": "Chief Operating Officer, Orca Systems",
+        "image": "https://zakariyakhalid.com/og.png",
+        "jobTitle": "Senior Vice President of Software",
         "worksFor": {
           "@type": "Organization",
           "name": "Orca Systems",
           "url": "https://orcaservers.com/"
         },
-        "description": "Portfolio of Zakariya Khalid, a software engineer building things for the web.",
+        "description": "Zakariya Khalid is a UK-based independent design engineer and Senior Vice President of Software at Orca Systems, building web applications, tools, and self-hosted infrastructure.",
         "email": "mailto:hello@zakariyakhalid.com",
-        "sameAs": ["https://github.com/zakagain"]
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "GB"
+        },
+        "knowsAbout": [
+          "Web development",
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Self-hosted infrastructure"
+        ],
+        "sameAs": ["https://github.com/zakagain", "https://noiz.bio/zak.io"]
       }
     </script>
     <script type="application/ld+json">
@@ -34,63 +78,36 @@
         "@type": "WebSite",
         "name": "Zakariya Khalid",
         "url": "https://zakariyakhalid.com/",
-        "description": "Portfolio of Zakariya Khalid, a software engineer building things for the web.",
-        "inLanguage": "en"
+        "description": "Portfolio of Zakariya Khalid, an independent design engineer and Senior Vice President of Software at Orca Systems.",
+        "inLanguage": "en-GB",
+        "author": { "@id": "https://zakariyakhalid.com/#person" },
+        "publisher": { "@id": "https://zakariyakhalid.com/#person" }
       }
     </script>
 
-    <title>Zakariya Khalid — COO, Orca Systems</title>
+    <title>Zakariya Khalid — Design Engineer // Independent Developer</title>
     <meta
       name="description"
-      content="Portfolio of Zakariya Khalid, a software engineer building things for the web."
+      content="Portfolio of Zakariya Khalid, a UK-based independent design engineer and Senior Vice President of Software at Orca Systems."
     />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zakariyakhalid.com/" />
-    <meta property="og:title" content="Zakariya Khalid — COO, Orca Systems" />
+    <meta property="og:title" content="Zakariya Khalid — Design Engineer // Independent Developer" />
     <meta
       property="og:description"
-      content="Portfolio of Zakariya Khalid, a software engineer building things for the web."
+      content="Portfolio of Zakariya Khalid, an independent design engineer building things for the web."
     />
+    <meta name="twitter:title" content="Zakariya Khalid — Design Engineer // Independent Developer" />
+    <meta name="twitter:description" content="Portfolio of Zakariya Khalid, a UK-based independent design engineer building things for the web." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://zakariyakhalid.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:locale" content="en_GB" />
     <meta name="twitter:image" content="https://zakariyakhalid.com/og.png" />
 
-    <script>
-      // Set the theme before first paint so there is no flash of the wrong one.
-      // Follows the OS preference unless the visitor has used the toggle.
-      // Keep this in sync with readInitialTheme() in src/hooks/useTheme.ts.
-      try {
-        var stored = localStorage.getItem('theme')
-        if (stored !== 'light' && stored !== 'dark') {
-          stored = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-        document.documentElement.dataset.theme = stored
-      } catch (error) {
-        document.documentElement.dataset.theme = 'light'
-      }
-
-      // GitHub Pages routes unknown paths to 404.html, which redirects here
-      // with the requested path in ?redirect=. Restore the clean URL so the
-      // router sees /work rather than /. The path is absolute, so this works
-      // unchanged at a root domain or under /repo/.
-      try {
-        var params = new URLSearchParams(location.search)
-        var redirect = params.get('redirect')
-
-        if (redirect && /^\/(?!\/)/.test(redirect)) {
-          params.delete('redirect')
-          var rest = params.toString()
-          history.replaceState(
-            null,
-            '',
-            redirect + (rest ? '?' + rest : '') + location.hash,
-          )
-        }
-      } catch (error) {
-        /* Nothing to restore. */
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

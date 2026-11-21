@@ -1,40 +1,50 @@
-import { NavLink } from 'react-router-dom'
+import { Link, useMatch } from 'react-router-dom'
 import { navLinks, profile } from '../data/portfolio'
 import { ThemeToggle } from './ThemeToggle'
 
-type NavProps = {
-  theme: 'light' | 'dark'
-  onToggleTheme: (origin: { x: number; y: number }) => void
+function NavLinkItem({ to, label }: { to: string; label: string }) {
+  const isActive = useMatch(to) !== null
+  return (
+    <li key={to}>
+      <a
+        className={isActive ? 'nav__link nav__link--active' : 'nav__link'}
+        href={to}
+        suppressHydrationWarning
+      >
+        {label}
+      </a>
+    </li>
+  )
 }
 
-export function Nav({ theme, onToggleTheme }: NavProps) {
+export function Nav() {
   return (
     <header className="nav">
       <div className="container nav__inner">
-        {/* The brand doubles as the way home, so it is the name rather than a
-            "Home" label. `end` keeps it active only on the home route. */}
-        <NavLink className="nav__brand" to="/" end>
-          {profile.name}
-        </NavLink>
+        {/* Masthead line, set the way a document header is set: the name, a
+            rule, then the section you are in. Both the name and "Index" are
+            the way home. */}
+        <p className="nav__brand">
+          <Link className="nav__name" to="/">
+            {profile.name}
+          </Link>
+          <span className="nav__sep" aria-hidden="true">
+            //
+          </span>
+          <Link className="nav__home" to="/">
+            Index
+          </Link>
+        </p>
 
         <nav className="nav__menu" aria-label="Main">
           <ul className="nav__links">
             {navLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? 'nav__link nav__link--active' : 'nav__link'
-                  }
-                  to={link.to}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
+              <NavLinkItem key={link.to} to={link.to} label={link.label} />
             ))}
           </ul>
         </nav>
 
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <ThemeToggle />
       </div>
     </header>
   )

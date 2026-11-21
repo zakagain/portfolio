@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal portfolio site. React 19 + TypeScript + Vite + React Router, deployed to
-GitHub Pages. No UI framework — just CSS, so there is nothing to unlearn when you
+Cloudflare Pages. No UI framework — just CSS, so there is nothing to unlearn when you
 restyle it.
 
 ## Getting started
@@ -22,15 +22,18 @@ npm run dev      # http://localhost:5173
 
 Each nav item is a real route:
 
-| Path         | Renders      | Component                  |
-| ------------ | ------------ | -------------------------- |
-| `/`          | Hero         | `components/Hero.tsx`      |
-| `/work`      | Projects     | `components/Projects.tsx`  |
-| `/about`     | About        | `components/About.tsx`     |
-| `/skills`    | Skills       | `components/Skills.tsx`    |
-| `/experience`| Experience   | `components/Experience.tsx`|
-| `/contact`   | Contact      | `components/Contact.tsx`   |
-| anything else| 404          | `components/NotFound.tsx`  |
+| Path            | Renders      | Component                    |
+| --------------- | ------------ | ---------------------------- |
+| `/`             | Hero         | `components/Hero.tsx`        |
+| `/work`         | Work         | `components/Projects.tsx`    |
+| `/capabilities` | Capabilities | `components/Capabilities.tsx`|
+| `/contact`      | Contact      | `components/Contact.tsx`     |
+| anything else   | 404          | `components/NotFound.tsx`    |
+
+`/about`, `/skills` and `/experience` now redirect to `/capabilities`, where
+the profile, toolkit and work history live as three sections of one page. The
+redirect is client-side in `src/App.tsx` and a 301 in `public/_redirects` and
+`vercel.json`, so old links still land in the right place.
 
 To add a page: drop a component in `src/components`, then add a `<Route>` to
 `src/App.tsx` and an entry to `navLinks` in `src/data/portfolio.ts`. The nav picks
@@ -39,8 +42,9 @@ it up automatically.
 ## The one file you will edit most
 
 **`src/data/portfolio.ts` holds all the content** — name, links, about text,
-projects, experience, skills. No component contains any of your actual copy, so
-you can rewrite the site without touching JSX.
+projects, experience, skills, and the hero statement and abstract. No component
+contains any of your actual copy, so you can rewrite the site without touching
+JSX.
 
 Delete anything you don't want. Lists render nothing when empty, except the hero
 and contact pages, which always render.
@@ -54,81 +58,89 @@ src/
   index.css                all styling
   data/portfolio.ts        ← your content lives here
   components/
-    Layout.tsx             nav + grid backdrop + footer, wraps every route
-    PageHeader.tsx         title + lede block used by each page
+    Layout.tsx             nav + footer, wraps every route
+    Nav.tsx                nav bar; hosts the theme toggle
+    ThemeToggle.tsx        sun/moon button, swaps via <html data-theme>
+    Hero.tsx               name masthead + statement, the 65/35 split
+    Capabilities.tsx       the one long-form page
+    PageHeader.tsx         index + title + lede block used by each page
   hooks/
-    useTheme.ts            light/dark toggle + the view-transition wipe
     usePageMeta.ts         sets document.title per page
-404.html                   GitHub Pages deep-link fallback
+    useGlitch.ts           drives the 404's misregistration bursts
+    useTheme.ts            reads/flips <html data-theme>, persists the choice
+404.html                   Cloudflare Pages 404 entry point
 ```
 
 ## Making it yours
 
-**Text and links** — `src/data/portfolio.ts`. Project `status` badges are
-`live` / `in-progress` / `archived`; `featured: true` pins a project to the top.
+**Text and links** — `src/data/portfolio.ts`. Each project needs a `summary`
+(the one-line description in the index table) and a `tech` list; `featured: true`
+pins a project to the top. The first entry in `links` is the row's primary
+destination (shown with the arrow), any others sit beside it as small word
+links. Clicking a project title opens a small window with every destination.
 
-**Colours, fonts, spacing** — the `--*` custom properties at the top of
-`src/index.css`. Everything else references those variables, so changing the
-accent colour re-themes the whole site, dark mode included.
+**Colours** — the `--*` custom properties at the top of `src/index.css`. The
+dark palette is deliberately narrow and monochrome: `--bg` is `#050505`, `--fg` is
+`#f4f4f0` for headlines and body copy, `--fg-2` is `#737373` for metadata, and
+`--rule` is `rgb(255 255 255 / 10%)` — the hairline every section is divided
+with. Links are the primary tone with an underline rather than a colour, so
+there is no accent to change. The light theme (`:root[data-theme='light']`,
+index.css section 7) re-inks the same tokens — navy ink (`#0e2a47`), steel blue
+metadata (`#41618a`), tinted rules — and adds its own Aero-only variables
+(`--accent`, `--accent-border`, `--wm-*` for the wordmark sheet).
 
-**The animated grid** — `.grid-bg` in `src/index.css`. It is a fixed layer behind
-the content whose `--reveal` custom property animates from `0%` to `125%` on page
-load, wiping in from the top-right towards the bottom-left. Change
-`background-size` for the grid spacing, `--grid-line` for its colour, or the
-`grid-reveal` keyframes for the motion. `@property` is what makes the percentage
-interpolate, so keep it. It is disabled automatically under
-`prefers-reduced-motion: reduce`.
+**Fonts** — `--font-sans` (Geist) for headlines and body copy, `--font-mono`
+(Geist Mono) for labels, indices and metadata. Both are self-hosted via
+`@fontsource-variable`, imported in `src/main.tsx`.
 
-**The theme transition** — clicking the toggle uses the [View Transitions
-API](https://developer.mozilla.org/docs/Web/API/View_Transitions_API). The
-browser snapshots the outgoing and incoming frames itself, then
-`::view-transition-new(root)` is revealed by an expanding `circle()` centred on
-the button. Duration is the `1s` in the `theme-wipe` keyframes (keep it in sync
-with `THEME_WIPE_MS` in `hooks/useTheme.ts`, which throttles repeat clicks).
-Snapshots matter here: an opaque overlay cannot repaint the foreground
-underneath it, which left body text dark-on-dark for the length of the sweep.
-The button itself spins on click via `toggle-spin`.
-
-On browsers without the API the theme just switches instantly rather than
-animating — deliberately, since that is better than the glitchy version. Add a
-cross-fade to `::view-transition-old/new(root)` if you want a fallback
-animation later.
+**The rules** — in dark mode, sections are divided with `1px` borders in
+`--rule`, never with boxes, shadows or tinted panels. `border-top` starts a
+section, `border-bottom` closes a table of rows, and `border-left` separates
+columns. The light theme keeps this structure and adds glass/gloss edges.
 
 **Page titles and meta** — `index.html`. `public/favicon.svg` is the icon.
 
-**Light/dark mode** — follows your OS setting by default, and any choice you
-make with the nav toggle is remembered. The initial value is set in `index.html`
-before first paint (so there is no flash) and read again by `readInitialTheme()`
-in `hooks/useTheme.ts` — keep those two in sync.
+**Two themes** — dark (the default identity) and a light mode that leans fully
+into Frutiger Aero: a fixed sky backdrop, frosted-glass nav and window chrome,
+and glossy capsule buttons in a `#6BB4F4` gradient that brightens towards the
+top rather than a flat fill. `data-theme="dark" | "light"` on `<html>` switches
+everything; a blocking script in `index.html` applies the stored choice before
+first paint (first visit follows the system), and the nav toggle stores an
+explicit choice in `localStorage`. `color-scheme` is set per theme, so
+scrollbars and form controls follow suit.
 
 ## Deploying
 
-Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`
-(GitHub Pages, Actions → Pages → Source: GitHub Actions). To turn that off,
-delete the workflow.
+Production is **Cloudflare Pages** (project `portfolio`, production branch
+`prod`). There is no GitHub Pages or Vercel deploy; the stale deploy config
+(`CNAME`, `vercel.json`, the catch-all `_redirects` rewrite, the sitemap in
+`public/`) has been removed. Unknown paths are served by Cloudflare Pages as a
+real 404 (via the `404.html` entry point), which keeps deep links honest for
+crawlers.
 
-Deep links like `/work` work on refresh. GitHub Pages has no rewrite rules, so it
-serves `404.html` for any path it cannot resolve — while the browser's location
-stays on the requested URL. `404.html` therefore hands the path to the app as
-`?redirect=/work` and sends the browser to the site root, where `index.html`
-restores the clean URL before React mounts. `404.html` is a real Vite entry, so
-`%BASE_URL%` is substituted at build time and the same file works unchanged at a
-root domain or under `/repo/`.
+`npm run build && npx wrangler pages deploy dist --project-name=portfolio --branch=prod`
+
+Icons live in `public/favicon.svg` (source of truth); regenerate the set with
+`node scripts/icon-gen.mjs` after changing it, and bump the `?v=` query on the
+icon links in `index.html` in the same commit.
+
+Deep links like `/work` work on refresh. Cloudflare Pages serves static
+`work/index.html` for `/work` (200) and its own `404.html` for anything it
+cannot resolve. As belt-and-braces, `404.html` also hands the path to the app
+as `?redirect=/work` and sends the browser to the site root, where `index.html`
+restores the clean URL before React mounts — the same file works unchanged at a
+root domain or under a subpath.
 
 `npm run build` also prerenders every route to static HTML (via `dist-ssr/`)
 and hydrates it on load, so crawlers get full content in the first byte. On
-GitHub Pages those prerendered files are only served for trailing-slash URLs
-(`/work/`); for clean `/work` links to return HTTP 200, deploy to a host with
-SPA rewrites (Netlify, Vercel, Cloudflare Pages — config files `_redirects`,
-`vercel.json` are included) instead of GitHub Pages.
+Cloudflare Pages those prerendered files are served for their clean URLs
+(`/work` → 200), and unknown paths get a real 404 with the prerendered shell —
+no SPA rewrites needed.
 
 Two things to check once:
 
-- `vite.config.ts` has `base: '/'`, correct for your custom domain. If you ever
-  publish to `zakagain.github.io/portfolio` without the domain, change it to
-  `'/portfolio/'`.
-- `public/CNAME` sets the custom domain. If you configure the domain in repo
-  Settings instead, this file is redundant and can be deleted.
+- `vite.config.ts` has `base: '/'`, correct for the custom domain. CNAME was removed with the Cloudflare migration — the custom domain lives in the Cloudflare zone, not the repo.
+- Zone settings worth enabling once: Always Use HTTPS, SSL Full (strict), HSTS, and a www → apex 301 redirect rule. Check Security → Bots so Bot Fight Mode doesn't challenge verified Googlebot traffic.
 
 ## Licence
 

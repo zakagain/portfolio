@@ -1,0 +1,8 @@
+name = "portfolio-9fm"
+compatibility_date = "2026-11-05"
+
+[env.production]
+  branch = "prod"
+
+[env.staging]
+  branch = "staging"

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { metrics, profile, socials } from '../data/portfolio'
+import { DEFAULT_DESCRIPTION } from '../hooks/usePageMeta'
+import { hero, metrics, profile, socials } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { NameLetters } from './NameLetters'
 
 const ORCA_SYSTEMS = 'Orca Systems'
 const ORCA_SYSTEMS_URL = 'https://orcaservers.com/'
@@ -27,30 +27,51 @@ function linkOrcaSystems(text: string): ReactNode {
 }
 
 export function Hero() {
-  usePageMeta(undefined, 'Portfolio of Zakariya Khalid, a software engineer building things for the web.')
+  usePageMeta(undefined, DEFAULT_DESCRIPTION)
 
   return (
     <div className="container hero">
-      <h1 className="seo-h1">{profile.name}</h1>
-      <div className="hero__name" aria-hidden="true">
-        <NameLetters name={profile.name} />
-      </div>
-      <p className="hero__role">{linkOrcaSystems(profile.role)}</p>
+      <p className="hero__eyebrow">
+        {profile.descriptor} · {profile.location}
+      </p>
 
+      <div className="hero__split">
+        <div className="hero__lead">
+          {/* The name is the masthead: the site's own voice, set larger than
+              anything else on the page. */}
+          <h1 className="hero__name">
+            <span className="hero__name-line">{profile.name}</span>
+          </h1>
 
-      <div className="hero__actions">
-        <Link className="button button--primary" to="/work">
-          View My Work
-        </Link>
-        <a className="button" href={`mailto:${profile.email}`}>
-          Get in touch
-        </a>
+          <p className="hero__statement">{hero.statement}</p>
+        </div>
+
+        <div className="hero__aside">
+          <p className="hero__abstract">
+            {hero.abstract.map((line) => (
+              <span key={line} className="hero__abstract-line">
+                {linkOrcaSystems(line)}
+              </span>
+            ))}
+          </p>
+
+          <Link className="hero__jump" to={hero.jump.to}>
+            {hero.jump.label}
+            <span className="arr" aria-hidden="true">
+              ↓
+            </span>
+          </Link>
+        </div>
       </div>
 
       <ul className="hero__socials">
         {socials.map((social) => (
           <li key={social.label}>
-            <a href={social.href} target={social.external ? '_blank' : undefined} rel="noreferrer">
+            <a
+              href={social.href}
+              target={social.external ? '_blank' : undefined}
+              rel={social.external ? 'me noopener noreferrer' : undefined}
+            >
               {social.label}
               {/* Only links that leave the site get the "opens elsewhere" cue. */}
               {social.external ? <span className="arr" aria-hidden="true">↗</span> : null}

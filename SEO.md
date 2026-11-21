@@ -1,0 +1,69 @@
+# SEO & Entity Disambiguation Playbook
+
+## 1. Homepage metadata & structure
+- `<title>`: `Zakariya Khalid — Design Engineer // Independent Developer`
+- Single `<h1>` containing the full name: `Zakariya Khalid` (the masthead name
+  on the home route; interior pages use their own page title).
+- The hero abstract states the full name + identity:
+  "Zakariya Khalid, an independent design engineer based in the UK. Currently Senior Vice President of Software at Orca Systems…"
+- Meta description names the full name and disambiguates by role/location.
+- Canonical URL per route via `usePageMeta`.
+
+## 2. Schema markup (JSON-LD)
+- `Person` schema in `index.html` `<head>` with `@id`, `name`, `givenName`,
+  `familyName`, `alternateName`, `url`, `image`, `jobTitle`, `worksFor`,
+  `address`, `knowsAbout`, `sameAs`.
+- `WebSite` schema references the Person via `@id`.
+- **Action:** append every verified profile URL to `sameAs` in BOTH `index.html`
+  and the `socials` array in `src/data/portfolio.ts`. Current:
+  - https://github.com/zakagain
+  - Add LinkedIn, X/Twitter, etc. once verified.
+
+## 3. Cross-linking strategy (authority loop)
+Outbound (website → profiles):
+- Footer/hero/contact links use `rel="me noopener noreferrer"` to declare identity
+  (IndieWeb `rel="me"`).
+- GitHub repo READMEs and profile bio link back to https://zakariyakhalid.com/.
+- Orca Systems (orcaservers.com) links back to this site from team/author pages.
+
+Inbound (profiles → website):
+- GitHub profile "Website" field = https://zakariyakhalid.com/
+- LinkedIn "Website" = https://zakariyakhalid.com/
+- X/Twitter bio = https://zakariyakhalid.com/
+- Any article/guest post author bio links to https://zakariyakhalid.com/.
+
+Keep names consistent: always "Zakariya Khalid" (not just "Zak") in bios.
+
+## 4. Content & indexing checklist
+Freshness workflow:
+- [ ] Add/update a project or note in `src/data/portfolio.ts`.
+- [ ] Run `npm run build` (sitemap.xml regenerates from `ROUTES` in `scripts/prerender.mjs`; there is intentionally no `<lastmod>`).
+- [ ] Deploy (`npx wrangler pages deploy dist --project-name=portfolio --branch=prod`).
+
+Favicon & icons:
+- [ ] `public/favicon.svg` is the single source for the icon set.
+- [ ] If it changes, run `node scripts/icon-gen.mjs` to regenerate `favicon.ico`, `icons/*.png` and `apple-touch-icon.png`.
+- [ ] Bump the `?v=YYYY-MM` query on the three `<link rel="icon">` entries in `index.html` in the same commit — replacing bytes behind a fixed URL leaves Google/browser caches stale for weeks.
+- [ ] Note: Google's favicon pipeline lags (days–weeks). There is no force-refresh; keep the version param bump + request reindexing and be patient.
+- [ ] `googlebe84d5efb8d6080c.html` stays in `public/` forever — removing it invalidates the Search Console property.
+
+Cloudflare Pages:
+- [ ] Production = Cloudflare Pages project `portfolio`, branch `prod`. There is no GitHub Pages/Vercel deploy (config removed).
+- [ ] `public/_redirects` carries the three 301s; unknown paths fall through to `404.html` (served with a real 404 status). Do not re-add a catch-all `/* /index.html 200` — it resurrects soft-404s.
+- [ ] Zone settings: Always Use HTTPS on, SSL Full (strict), HSTS on; www → apex 301 redirect rule.
+- [ ] Security → Bots: verify Bot Fight Mode is NOT blocking verified Googlebot/Googlebot-Favicon (or leave everything at "verified bots allowed").
+
+Google Search Console:
+- [ ] Property already verified via `public/googlebe84d5efb8d6080c.html`.
+- [ ] Submit sitemap: https://zakariyakhalid.com/sitemap.xml
+- [ ] URL Inspection → request indexing for `/` and key pages.
+- [ ] Monitor "Performance" → queries for "Zakariya Khalid"; iterate titles/descriptions.
+- [ ] Add internal links between pages (already via nav).
+
+## 5. Namesake disambiguation tips
+- Use the full name + "design engineer" + "Orca Systems" consistently. The
+  standalone title is "Design Engineer // Independent Developer"; in running
+  prose it is "Independent Design Engineer".
+- Publish a short "About Zakariya Khalid" article (long-form) to own the query.
+- Add `knowsAbout` topics matching your projects.
+- Keep NAP (name/location) consistent across profiles.

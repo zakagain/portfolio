@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-/** Hues the core flashes through during a burst. */
-const FLASHES = ['#3dffa0', '#00ff9c', '#7cff9b', '#00e0ff', '#2bfffe', '#ff2e88', '#ff5edb'] as const
+/** Hues the core flashes through during a burst. Monochrome: the misregistered
+ *  plates are the same ink, printed a hair out of register. */
+const FLASHES = ['#ffffff', '#f4f4f0', '#dcdcd6', '#9a9a94'] as const
 
 const between = (min: number, max: number) => min + Math.random() * (max - min)
 const pick = (list: readonly string[]) => list[Math.floor(Math.random() * list.length)]

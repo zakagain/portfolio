@@ -1,64 +1,55 @@
-import type { MouseEvent } from 'react'
+import { useTheme } from '../hooks/useTheme'
 
-type ThemeToggleProps = {
-  theme: 'light' | 'dark'
-  onToggle: (origin: { x: number; y: number }) => void
-}
-
-/** Outline icons: they take `currentColor`, so one pair covers both themes. */
-const MoonIcon = () => (
-  <svg
-    className="icon"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-  </svg>
-)
-
-const SunIcon = () => (
-  <svg
-    className="icon"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </svg>
-)
-
-export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
-  const nextTheme = theme === 'dark' ? 'light' : 'dark'
-
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    // Hand the button's centre to the hook so the wipe starts exactly here.
-    const rect = event.currentTarget.getBoundingClientRect()
-    onToggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-  }
+/**
+ * Dark/light switch for the nav bar. Both icons are always rendered and CSS
+ * swaps their visibility off the `data-theme` attribute on <html>, so the
+ * prerendered markup is identical to the first client paint (no hydration
+ * mismatch) and the correct icon shows even before React hydrates.
+ */
+export function ThemeToggle() {
+  const { toggle } = useTheme()
 
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={handleClick}
-      aria-label={`Switch to ${nextTheme} theme`}
-      title={`Switch to ${nextTheme} theme`}
+      onClick={toggle}
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
     >
-      {/* Keyed by theme so the spin replays on every swap. Shows the theme
-          being switched to, which is the opposite of the current one. */}
-      <span key={theme} className="theme-toggle__icon" aria-hidden="true">
-        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-      </span>
+      {/* Sun: shown in dark mode, meaning "switch to light". */}
+      <svg
+        className="theme-toggle__icon theme-toggle__icon--sun"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+      </svg>
+      {/* Moon: shown in light mode, meaning "switch to dark". */}
+      <svg
+        className="theme-toggle__icon theme-toggle__icon--moon"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M20.4 13.2A8.5 8.5 0 1 1 10.8 3.6a7 7 0 0 0 9.6 9.6Z" />
+      </svg>
     </button>
   )
 }

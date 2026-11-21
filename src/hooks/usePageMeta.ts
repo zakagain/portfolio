@@ -4,7 +4,10 @@ import { profile } from '../data/portfolio'
 const SITE_URL = 'https://zakariyakhalid.com'
 const SITE_NAME = profile.name
 
-const DEFAULT_DESCRIPTION = 'Portfolio of Zakariya Khalid, a software engineer building things for the web.'
+const DEFAULT_DESCRIPTION =
+  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Senior Vice President of Software at Orca Systems.'
+
+export { DEFAULT_DESCRIPTION }
 
 /**
  * Sets the browser tab title per page, e.g. "Work — Zakariya Khalid".
@@ -12,16 +15,31 @@ const DEFAULT_DESCRIPTION = 'Portfolio of Zakariya Khalid, a software engineer b
  * Also keeps <title>, <meta name="description">, <link rel="canonical">,
  * og:*, and twitter:* in sync with the current route so each SPA page
  * self-canonicalizes and carries correct social-preview metadata.
+ *
+ * When `noindex` is true, the page gets <meta name="robots" content="noindex,
+ * follow"> and no canonical/og:url — used for the 404 page so search engines
+ * don't index error pages or duplicate the homepage under random paths.
  */
-export function usePageMeta(title?: string, description?: string) {
+export function usePageMeta(title?: string, description?: string, noindex?: boolean) {
   useEffect(() => {
     const pageTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — ${profile.role}`
     const pageDescription = description ?? DEFAULT_DESCRIPTION
 
     document.title = pageTitle
 
+    if (noindex) {
+      let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+      if (!robots) {
+        robots = document.createElement('meta')
+        robots.name = 'robots'
+        document.head.appendChild(robots)
+      }
+      robots.content = 'noindex, follow'
+      return
+    }
+
     // Canonical + og:url
-    const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/'
+    const normalizedPath = window.location.pathname || '/'
     const canonicalUrl = `${SITE_URL}${normalizedPath}`
     let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!link) {
@@ -67,5 +85,5 @@ export function usePageMeta(title?: string, description?: string) {
     setMeta('meta[property="og:image"]', 'property', 'og:image', `${SITE_URL}/og.png`)
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', `${SITE_URL}/og.png`)
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
-  }, [title, description])
+  }, [title, description, noindex])
 }
