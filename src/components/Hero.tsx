@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { DEFAULT_DESCRIPTION } from '../hooks/usePageMeta'
 import { hero, metrics, profile, socials } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -38,9 +38,22 @@ export function Hero() {
       <div className="hero__split">
         <div className="hero__lead">
           {/* The name is the masthead: the site's own voice, set larger than
-              anything else on the page. */}
-          <h1 className="hero__name">
-            <span className="hero__name-line">{profile.name}</span>
+              anything else on the page. Each glyph is its own span so the
+              line can carry a slow travelling wave; the heading keeps the
+              full name in its aria-label for screen readers. */}
+          <h1 className="hero__name" aria-label={profile.name}>
+            <span className="hero__name-line">
+              {profile.name.split('').map((char, index) => (
+                <span
+                  key={`${char}-${index}`}
+                  className={char === ' ' ? 'hero__char hero__char--space' : 'hero__char'}
+                  style={{ '--char-index': index } as CSSProperties}
+                  aria-hidden="true"
+                >
+                  {char}
+                </span>
+              ))}
+            </span>
           </h1>
 
           <p className="hero__statement">{hero.statement}</p>
