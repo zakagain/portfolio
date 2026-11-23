@@ -13,7 +13,6 @@ const FG_2 = '#737373'
 const RULE = 'rgba(255, 255, 255, 0.10)'
 
 const geist = await readFile(join(ROOT, 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'))
-const geistMono = await readFile(join(ROOT, 'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2'))
 
 const b64 = (buf) => Buffer.from(buf).toString('base64')
 
@@ -28,13 +27,6 @@ const svg = `
         font-style: normal;
         font-display: block;
       }
-      @font-face {
-        font-family: 'Geist Mono';
-        src: url(data:font/woff2;base64,${b64(geistMono)}) format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: block;
-      }
     </style>
   </defs>
 
@@ -44,7 +36,7 @@ const svg = `
   <line x1="${DIVIDER}" y1="${PAD}" x2="${DIVIDER}" y2="${BOTTOM}" stroke="${RULE}" stroke-width="1" vector-effect="non-scaling-stroke" />
 
   {/* Left column: masthead name + statement. */}
-  <text x="${PAD}" y="136" font-family="Geist Mono" font-size="12" letter-spacing="0.3em" fill="${FG_2}">zakariyakhalid.com</text>
+  <text x="${PAD}" y="136" font-family="Geist" font-size="12" letter-spacing="0.3em" fill="${FG_2}">zakariyakhalid.com</text>
 
   <text x="${PAD}" y="256" font-family="Geist" font-size="104" fill="${FG}" letter-spacing="-0.02em">Zakariya</text>
   <text x="${PAD}" y="368" font-family="Geist" font-size="104" fill="${FG}" letter-spacing="-0.02em">Khalid</text>

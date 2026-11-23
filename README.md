@@ -89,9 +89,9 @@ index.css section 7) re-inks the same tokens — navy ink (`#0e2a47`), steel blu
 metadata (`#41618a`), tinted rules — and adds its own Aero-only variables
 (`--accent`, `--accent-border`, `--wm-*` for the wordmark sheet).
 
-**Fonts** — `--font-sans` (Geist) for headlines and body copy, `--font-mono`
-(Geist Mono) for labels, indices and metadata. Both are self-hosted via
-`@fontsource-variable`, imported in `src/main.tsx`.
+**Fonts** — one face, `--font-sans` (Geist), for headlines, body copy, labels,
+indices and metadata. `--font-label` aliases it for the label rules. It is
+self-hosted via `@fontsource-variable`, imported in `src/main.tsx`.
 
 **The rules** — in dark mode, sections are divided with `1px` borders in
 `--rule`, never with boxes, shadows or tinted panels. `border-top` starts a
