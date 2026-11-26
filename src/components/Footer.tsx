@@ -31,6 +31,9 @@ export function Footer() {
             <span>Noiz</span>
             <span className="arr" aria-hidden="true">↗</span>
           </a>
+          <Link className="footer__legal" to="/privacy">
+            Privacy
+          </Link>
           <Link to="/">Home ↑</Link>
         </p>
       </div>

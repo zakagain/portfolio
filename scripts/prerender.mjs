@@ -17,6 +17,7 @@ const ROUTES = [
   { path: '/work', title: 'Work', description: 'Selected projects by Zakariya Khalid — web apps, tools, and experiments.' },
   { path: '/capabilities', title: 'Capabilities', description: 'What Zakariya Khalid does: independent design engineering, full-stack web apps and self-hosted infrastructure.' },
   { path: '/contact', title: 'Contact', description: 'Get in touch with Zakariya Khalid.' },
+  { path: '/privacy', title: 'Privacy', description: 'What this site collects, why it collects it, and how to turn analytics off.' },
 ]
 
 const { render } = await import(pathToFileURL(join(SSR, 'entry-server.js')).href)
