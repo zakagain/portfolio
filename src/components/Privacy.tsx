@@ -1,6 +1,28 @@
 import { privacy } from '../data/privacy'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { PageHeader } from './PageHeader'
+import { EmailCopy } from './EmailCopy'
+
+/**
+ * Matches an email address so each one can be rendered as a copy-to-clipboard
+ * link instead of plain text.
+ */
+const EMAIL = /([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi
+const IS_EMAIL = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
+
+/**
+ * Splits a string on any email addresses it contains, rendering each address
+ * as an EmailCopy link while the surrounding copy stays plain text.
+ */
+function renderCopyLinks(text: string) {
+  return text.split(EMAIL).map((part) =>
+    IS_EMAIL.test(part) ? (
+      <EmailCopy key={part} email={part} />
+    ) : (
+      part
+    ),
+  )
+}
 
 /**
  * The privacy policy. Same skeleton as the other standalone pages — an index,
@@ -31,19 +53,21 @@ export function Privacy() {
 
           <div className="legal">
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>{renderCopyLinks(paragraph)}</p>
             ))}
 
             {section.list ? (
               <ul className="legal__list">
                 {section.list.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{renderCopyLinks(item)}</li>
                 ))}
               </ul>
             ) : null}
 
             {section.after
-              ? section.after.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+              ? section.after.map((paragraph) => (
+                  <p key={paragraph}>{renderCopyLinks(paragraph)}</p>
+                ))
               : null}
           </div>
         </section>

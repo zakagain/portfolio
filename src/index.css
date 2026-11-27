@@ -510,6 +510,86 @@ a:hover {
   text-decoration-color: var(--fg);
 }
 
+/* An email address rendered as a copy-to-clipboard link (a button, no mailto).
+   Reset button defaults so it reads like the legal underlined link. */
+.legal__email {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--fg-2);
+  cursor: pointer;
+  line-height: inherit;
+}
+
+.legal__email:hover {
+  text-decoration-color: var(--fg);
+}
+
+/* Short-lived "Copied" pill that pops up near the cursor after an email is
+   copied to the clipboard. The email address itself never changes. */
+.copy-pop {
+  position: fixed;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: #10b981;
+  color: #fff;
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  animation: copy-pop 1400ms var(--ease-standard) forwards;
+}
+
+.copy-pop__check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+@keyframes copy-pop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.9);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.12);
+  }
+  32% {
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -8px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* The same arrow marker the timeline uses, so a policy list reads as part of
    the system rather than as a default bulleted run. */
 .legal__list {
