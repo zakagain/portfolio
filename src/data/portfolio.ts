@@ -64,9 +64,11 @@ export const socials: SocialLink[] = [
 
 /** Drives the nav bar and the routes in `App.tsx`. */
 export const navLinks = [
-  { to: '/work', label: 'Work' },
-  { to: '/capabilities', label: 'Capabilities' },
-  { to: '/contact', label: 'Contact' },
+  // Trailing slashes are the canonical form Cloudflare Pages serves; linking
+  // straight to them avoids a 308 hop on every crawl.
+  { to: '/work/', label: 'Work' },
+  { to: '/capabilities/', label: 'Capabilities' },
+  { to: '/contact/', label: 'Contact' },
 ] as const
 
 /**
@@ -82,7 +84,7 @@ export const hero = {
     'Currently Head of Software at Orca Systems.',
     'One person, full stack — interface to infrastructure.',
   ],
-  jump: { label: 'View Selected Index', to: '/work' },
+  jump: { label: 'View Selected Index', to: '/work/' },
 } as const
 
 export const bio = {

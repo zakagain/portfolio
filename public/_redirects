@@ -1,8 +1,12 @@
 # /about was the old person/entity page; it belongs at the root.
-/about       /               301
-# The profile, toolkit and work history now live on one page.
-/skills      /capabilities   301
-/experience  /capabilities   301
+/about        /               301
+/about/       /               301
+# The profile, toolkit and work history now live on one page. Targets carry the
+# trailing slash Cloudflare Pages serves, so legacy links take one hop, not two.
+/skills       /capabilities/  301
+/skills/      /capabilities/  301
+/experience   /capabilities/  301
+/experience/  /capabilities/  301
 
 # No catch-all rewrite: prerendered routes are static files, and unknown paths
 # must fall through to 404.html so Cloudflare Pages serves a real 404 status

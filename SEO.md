@@ -1,5 +1,15 @@
 # SEO & Entity Disambiguation Playbook
 
+## 0. One source of truth
+- Every route's title, description, canonical and JSON-LD lives in `src/seo.ts`.
+  `scripts/prerender.mjs` and `src/hooks/usePageMeta.ts` both read it, so the
+  static HTML and the client-rendered head cannot drift apart.
+- Canonical form: `https://zakariyakhalid.com/` + route with a trailing slash
+  (`/work/`). Cloudflare Pages answers `/work` with a 308 to `/work/`, and the
+  nav, footer and sitemap all link to the slash form, so crawls take no hop.
+- Static `<head>` defaults (home page) live in `index.html`; the per-page
+  values are injected at build time and mirrored client-side on navigation.
+
 ## 1. Homepage metadata & structure
 - `<title>`: `Zakariya Khalid — Design Engineer // Independent Developer`
 - Single `<h1>` containing the full name: `Zakariya Khalid` (the masthead name
@@ -13,7 +23,14 @@
 - `Person` schema in `index.html` `<head>` with `@id`, `name`, `givenName`,
   `familyName`, `alternateName`, `url`, `image`, `jobTitle`, `worksFor`,
   `address`, `knowsAbout`, `sameAs`.
-- `WebSite` schema references the Person via `@id`.
+- `WebSite` schema (`#website`) references the Person via `@id`.
+- A per-page node is generated from the route table and reused client-side:
+  `WebPage` (home, privacy), `CollectionPage` + `ItemList` of `CreativeWork`
+  (work), `ProfilePage` (capabilities), `ContactPage` (contact). The 404 gets
+  no JSON-LD.
+- Everything in the schema restates visible page content. If you add a project,
+  its `CreativeWork` entry is generated from `src/data/portfolio.ts` — do not
+  hand-write extra claims.
 - **Action:** append every verified profile URL to `sameAs` in BOTH `index.html`
   and the `socials` array in `src/data/portfolio.ts`. Current:
   - https://github.com/zakagain
@@ -49,8 +66,12 @@ Favicon & icons:
 
 Cloudflare Pages:
 - [ ] Production = Cloudflare Pages project `portfolio`, branch `prod`. There is no GitHub Pages/Vercel deploy (config removed).
-- [ ] `public/_redirects` carries the three 301s; unknown paths fall through to `404.html` (served with a real 404 status). Do not re-add a catch-all `/* /index.html 200` — it resurrects soft-404s.
-- [ ] Zone settings: Always Use HTTPS on, SSL Full (strict), HSTS on; www → apex 301 redirect rule.
+- [ ] `public/_redirects` carries the legacy 301s (`/about`, `/skills`, `/experience`, plus slash variants) straight to their trailing-slash targets; unknown paths fall through to `404.html` (served with a real 404 status). Do not re-add a catch-all `/* /index.html 200` — it resurrects soft-404s.
+- [ ] Zone settings: Always Use HTTPS on, SSL Full (strict), HSTS on.
+- [ ] **Outstanding:** `www.zakariyakhalid.com` currently answers 200 with the
+  apex canonical, so it is a second host for the same pages. Add a Cloudflare
+  Redirect Rule `www` → apex (301) at the zone level; `_redirects` cannot
+  redirect across hostnames.
 - [ ] Security → Bots: verify Bot Fight Mode is NOT blocking verified Googlebot/Googlebot-Favicon (or leave everything at "verified bots allowed").
 
 Google Search Console:

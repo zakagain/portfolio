@@ -7,20 +7,11 @@ const ROOT = resolve(process.cwd())
 const DIST = join(ROOT, 'dist')
 const SSR = join(ROOT, 'dist-ssr')
 
-const SITE_URL = 'https://zakariyakhalid.com'
-const SITE_NAME = 'Zakariya Khalid'
-const DEFAULT_DESCRIPTION =
-  'Portfolio of Zakariya Khalid, a UK-based independent design engineer and Head of Software at Orca Systems.'
-
-const ROUTES = [
-  { path: '/', title: null, description: DEFAULT_DESCRIPTION },
-  { path: '/work', title: 'Work', description: 'Selected projects by Zakariya Khalid — web apps, tools, and experiments.' },
-  { path: '/capabilities', title: 'Capabilities', description: 'What Zakariya Khalid does: independent design engineering, full-stack web apps and self-hosted infrastructure.' },
-  { path: '/contact', title: 'Contact', description: 'Get in touch with Zakariya Khalid.' },
-  { path: '/privacy', title: 'Privacy', description: 'What this site collects, why it collects it, and how to turn analytics off.' },
-]
-
-const { render } = await import(pathToFileURL(join(SSR, 'entry-server.js')).href)
+// Route metadata lives in src/seo.ts and is re-exported by entry-server, so
+// titles, descriptions, canonicals and JSON-LD have one source of truth.
+const { render, ROUTE_PATHS, getPageMeta, getPageStructuredData } = await import(
+  pathToFileURL(join(SSR, 'entry-server.js')).href
+)
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8')
 
@@ -28,84 +19,99 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
-for (const route of ROUTES) {
-  const html = render(route.path)
-  const pageTitle = route.title ? `${route.title} — ${SITE_NAME}` : `${SITE_NAME} — Design Engineer // Independent Developer`
-  // Note: role comes from portfolio; hardcoded to match profile.role
-  const pageDesc = route.description
+/** JSON-LD is inlined in a script tag, so `<` must not close it early. */
+function jsonLd(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
+/** Replaces the route's JSON-LD script, keeping the tag's indentation. */
+function withPageSchema(html, data) {
+  return html.replace(
+    /(<script type="application\/ld\+json" id="page-schema">)[\s\S]*?(<\/script>)/,
+    (_match, open, close) => `${open}\n      ${jsonLd(data)}\n    ${close}`,
+  )
+}
+
+for (const path of ROUTE_PATHS) {
+  const html = render(path)
+  const meta = getPageMeta(path)
 
   let out = template
 
   // Inject rendered app into #root
   out = out.replace('<div id="root"></div>', `<div id="root">${html}</div>`)
 
-  // Title
-  out = out.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(pageTitle)}</title>`)
-
-  // meta description
+  // Title and description
+  out = out.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(meta.title)}</title>`)
   out = out.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
-    `<meta name="description" content="${escapeHtml(pageDesc)}" />`,
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
   )
 
-  // canonical + og:url (trailing slash matches the served URL; Cloudflare Pages
-  // 308s /work to /work/, so canonicals must use the trailing-slash form)
-  const canonicalUrl = `${SITE_URL}${route.path === '/' ? '/' : route.path + '/'}`
+  // Canonical + og:url
   out = out.replace(
     /<link rel="canonical" href="[^"]*"\s*\/>/s,
-    `<link rel="canonical" href="${canonicalUrl}" />`,
+    `<link rel="canonical" href="${meta.canonical}" />`,
   )
   out = out.replace(
     /<meta property="og:url" content="[^"]*"\s*\/>/s,
-    `<meta property="og:url" content="${canonicalUrl}" />`,
+    `<meta property="og:url" content="${meta.canonical}" />`,
   )
 
   // og:title / og:description
   out = out.replace(
     /<meta property="og:title" content="[^"]*"\s*\/>/s,
-    `<meta property="og:title" content="${escapeHtml(pageTitle)}" />`,
+    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
   )
   out = out.replace(
     /<meta property="og:description" content="[^"]*"\s*\/>/s,
-    `<meta property="og:description" content="${escapeHtml(pageDesc)}" />`,
+    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
   )
 
   // twitter
   out = out.replace(
     /<meta name="twitter:title" content="[^"]*"\s*\/>/s,
-    `<meta name="twitter:title" content="${escapeHtml(pageTitle)}" />`,
+    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
   )
   out = out.replace(
     /<meta name="twitter:description" content="[^"]*"\s*\/>/s,
-    `<meta name="twitter:description" content="${escapeHtml(pageDesc)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
   )
 
+  // Per-page structured data (WebPage / CollectionPage / ProfilePage / ContactPage)
+  out = withPageSchema(out, getPageStructuredData(path))
+
   // Write file
-  if (route.path === '/') {
+  if (path === '/') {
     await writeFile(join(DIST, 'index.html'), out)
   } else {
-    const dir = join(DIST, route.path.replace(/^\//, ''))
+    const dir = join(DIST, path)
     if (!existsSync(dir)) await mkdir(dir, { recursive: true })
     await writeFile(join(dir, 'index.html'), out)
   }
-  console.log('prerendered', route.path)
+  console.log('prerendered', path)
 }
 
-// Render a real 404 page: noindex, no canonical, no og:url, no twitter cards.
-// Cloudflare Pages serves this file with a 404 status for unknown paths instead
-// of a soft-404. The robots meta tag is inserted after the description tag.
+// Render a real 404 page: noindex, no canonical, no og:url, no JSON-LD for a
+// page that does not exist. Cloudflare Pages serves this file with a 404
+// status for unknown paths instead of a soft-404.
 const notFoundHtml = render('/404')
 let out404 = template.replace('<div id="root"></div>', `<div id="root">${notFoundHtml}</div>`)
 out404 = out404.replace(/<title>.*?<\/title>/s, '<title>Page not found — Zakariya Khalid</title>')
 out404 = out404.replace(
   /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
-  '<meta name="description" content="The requested page could not be found on zakariyakhalid.com." />\n    <meta name="robots" content="noindex, follow" />',
+  '<meta name="description" content="The requested page could not be found on zakariyakhalid.com." />',
 )
-out404 = out404.replace(/<link rel="canonical" href="[^"]*"\s*\/>/s, '')
-out404 = out404.replace(/<meta property="og:url" content="[^"]*"\s*\/>/s, '')
-out404 = out404.replace(/<meta property="og:title" content="[^"]*"\s*\/>/s, '')
-out404 = out404.replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/s, '')
-out404 = out404.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/s, '')
+out404 = out404.replace(
+  /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
+  '<meta name="robots" content="noindex, follow" />',
+)
+out404 = out404.replace(/(<script type="application\/ld\+json" id="page-schema">)[\s\S]*?<\/script>\s*/, '')
+out404 = out404.replace(/<link rel="canonical" href="[^"]*"\s*\/>\s*/, '')
+out404 = out404.replace(/<meta property="og:url" content="[^"]*"\s*\/>\s*/, '')
+out404 = out404.replace(/<meta property="og:title" content="[^"]*"\s*\/>\s*/, '')
+out404 = out404.replace(/<meta name="twitter:title" content="[^"]*"\s*\/>\s*/, '')
+out404 = out404.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>\s*/, '')
 await writeFile(join(DIST, '404.html'), out404)
 console.log('prerendered /404')
 
@@ -113,9 +119,7 @@ console.log('prerendered /404')
 // dating every URL to the build date would be a false freshness signal.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map((route) => `  <url>
-    <loc>${SITE_URL}${route.path === '/' ? '/' : route.path + '/'}</loc>
-  </url>`).join('\n')}
+${ROUTE_PATHS.map((path) => `  <url>\n    <loc>${getPageMeta(path).canonical}</loc>\n  </url>`).join('\n')}
 </urlset>
 `
 

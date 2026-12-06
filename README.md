@@ -32,8 +32,8 @@ Each nav item is a real route:
 
 `/about`, `/skills` and `/experience` now redirect to `/capabilities`, where
 the profile, toolkit and work history live as three sections of one page. The
-redirect is client-side in `src/App.tsx` and a 301 in `public/_redirects` and
-`vercel.json`, so old links still land in the right place.
+redirect is client-side in `src/App.tsx` and a 301 in `public/_redirects`, so
+old links still land in the right place.
 
 To add a page: drop a component in `src/components`, then add a `<Route>` to
 `src/App.tsx` and an entry to `navLinks` in `src/data/portfolio.ts`. The nav picks
@@ -98,7 +98,10 @@ self-hosted via `@fontsource-variable`, imported in `src/main.tsx`.
 section, `border-bottom` closes a table of rows, and `border-left` separates
 columns. The light theme keeps this structure and adds glass/gloss edges.
 
-**Page titles and meta** — `index.html`. `public/favicon.svg` is the icon.
+**Page titles and meta** — every route's title, description, canonical and
+JSON-LD lives in `src/seo.ts`; `scripts/prerender.mjs` writes it into the static
+HTML and `usePageMeta` applies it on client navigation. `index.html` holds the
+site-wide defaults and structured data. `public/favicon.svg` is the icon.
 
 **Two themes** — dark (the default identity) and a light mode that leans fully
 into Frutiger Aero: a fixed sky backdrop, frosted-glass nav and window chrome,

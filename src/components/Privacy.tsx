@@ -30,10 +30,7 @@ function renderCopyLinks(text: string) {
  * picks up the hairline sweep and route fade without any new motion code.
  */
 export function Privacy() {
-  usePageMeta(
-    'Privacy',
-    'What this site collects, why it collects it, and how to turn analytics off.',
-  )
+  usePageMeta('/privacy/')
 
   return (
     <div className="container">

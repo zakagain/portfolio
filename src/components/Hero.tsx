@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import type { CSSProperties, ReactNode } from 'react'
-import { DEFAULT_DESCRIPTION } from '../hooks/usePageMeta'
 import { hero, metrics, profile, socials } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -27,7 +26,7 @@ function linkOrcaSystems(text: string): ReactNode {
 }
 
 export function Hero() {
-  usePageMeta(undefined, DEFAULT_DESCRIPTION)
+  usePageMeta('/')
 
   return (
     <div className="container hero">

@@ -10,10 +10,7 @@ import { SkillsList } from './Skills'
  * redirect here.
  */
 export function Capabilities() {
-  usePageMeta(
-    'Capabilities',
-    'What Zakariya Khalid does: independent design engineering, full-stack web apps and self-hosted infrastructure.',
-  )
+  usePageMeta('/capabilities/')
 
   return (
     <div className="container">

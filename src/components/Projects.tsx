@@ -129,7 +129,7 @@ function ProjectOverlay({
 }
 
 export function Projects() {
-  usePageMeta('Work', 'Selected projects by Zakariya Khalid — web apps, tools, and experiments.')
+  usePageMeta('/work/')
 
   // Featured projects float to the top; everything else keeps its original order.
   const ordered = [...projects].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false))

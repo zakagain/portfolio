@@ -1,13 +1,21 @@
-import { Link, useMatch } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { navLinks, profile } from '../data/portfolio'
 import { ThemeToggle } from './ThemeToggle'
 
+/** Both `/work` and `/work/` count as the same section. */
+function isActive(pathname: string, to: string) {
+  const current = pathname.replace(/\/+$/, '') || '/'
+  return current === to.replace(/\/+$/, '')
+}
+
 function NavLinkItem({ to, label }: { to: string; label: string }) {
-  const isActive = useMatch(to) !== null
+  const { pathname } = useLocation()
+  const active = isActive(pathname, to)
+
   return (
-    <li key={to}>
+    <li>
       <a
-        className={isActive ? 'nav__link nav__link--active' : 'nav__link'}
+        className={active ? 'nav__link nav__link--active' : 'nav__link'}
         href={to}
         suppressHydrationWarning
       >

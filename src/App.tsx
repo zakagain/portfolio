@@ -19,8 +19,8 @@ export default function App() {
         {/* /about was the old person/entity page; it belongs at the root so
             Google consolidates on / rather than a subpage. */}
         <Route path="about" element={<Navigate to="/" replace />} />
-        <Route path="skills" element={<Navigate to="/capabilities" replace />} />
-        <Route path="experience" element={<Navigate to="/capabilities" replace />} />
+        <Route path="skills" element={<Navigate to="/capabilities/" replace />} />
+        <Route path="experience" element={<Navigate to="/capabilities/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

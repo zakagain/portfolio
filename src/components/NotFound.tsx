@@ -13,7 +13,7 @@ const errorLog = [
 const notFoundCode = '404'
 
 export function NotFound() {
-  usePageMeta('Page not found', 'The requested page could not be found.', true)
+  usePageMeta(null, { noindex: true })
   const glitchRef = useGlitch<HTMLParagraphElement>()
 
   return (
@@ -44,7 +44,7 @@ export function NotFound() {
         <Link className="button button--primary" to="/">
           Back to home
         </Link>
-        <Link className="button" to="/work">
+        <Link className="button" to="/work/">
           See my work
         </Link>
       </div>
