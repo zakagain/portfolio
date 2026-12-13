@@ -97,7 +97,8 @@
 
   /* The curtain: the page sheet that slides up over the fixed footer. It
      carries an opaque fill, a hairline edge and a drop shadow so the lift
-     reads as a physical sheet. The light theme re-inks the shadow. */
+     reads as a physical sheet. The light theme re-inks the edge and shadow. */
+  --curtain-edge: var(--rule);
   --curtain-shadow: 0 20px 50px rgb(0 0 0 / 50%);
 
   --container-max: 1200px;
@@ -243,13 +244,15 @@ a:hover {
   position: relative;
   z-index: 10;
   flex: 1 0 auto;
-  /* At least one screen tall (nav excluded), so a short page still covers the
-     fixed footer completely until the reader scrolls. */
-  min-height: calc(100svh - var(--nav-height));
+  /* A full screen tall, so a short page still covers the fixed footer
+     completely until the reader scrolls. `dvh` tracks the browser chrome as
+     it hides and shows; the `vh` line is the fallback for older engines. */
+  min-height: 100vh;
+  min-height: 100dvh;
   padding-block: var(--section-y-desktop);
   margin-block-end: var(--footer-height, 0px);
   background-color: var(--bg);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--curtain-edge);
   box-shadow: var(--curtain-shadow);
   animation: page-in var(--motion-base) var(--ease-standard) both;
 }
@@ -2338,8 +2341,24 @@ a:hover {
   /* Warm sand rules. */
   --rule: #e2ddd2;
 
-  /* The curtain lifts off the black footer on a soft warm shadow. */
-  --curtain-shadow: 0 20px 50px rgb(26 25 23 / 12%);
+  /* The curtain lifts off the footer on the softest warm shadow and a pale
+     sand edge, so the seam is crisp but never muddy. */
+  --curtain-edge: #ebe6dc;
+  --curtain-shadow: 0 12px 32px rgb(26 25 23 / 6%);
+
+  /* The footer shares the page's own cream, so the sheet and the base read as
+     one surface. Only the bars carry colour: pale honey and apricot lit from
+     below by a golden cream. */
+  --ftr-bg: #faf8f5;
+  --ftr-fg: #1a1917;
+  --ftr-fg-2: #66625a;
+  --ftr-rule: #ebe6dc;
+  --ftr-bar-a: #f6c892;
+  --ftr-bar-b: rgb(245 184 118 / 35%);
+  --ftr-bar-hot: rgb(253 230 196 / 75%);
+  --ftr-bar-tip: #fffbf4;
+  --ftr-bloom: rgb(245 184 118 / 22%);
+  --ftr-bar-line: rgb(26 25 23 / 5%);
 }
 
 /* Light theme: selection and the white hairlines ---------------------------
