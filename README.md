@@ -85,9 +85,9 @@ dark palette is deliberately narrow and monochrome: `--bg` is `#050505`, `--fg` 
 `--rule` is `rgb(255 255 255 / 10%)` — the hairline every section is divided
 with. Links are the primary tone with an underline rather than a colour, so
 there is no accent to change. The light theme (`:root[data-theme='light']`,
-index.css section 7) re-inks the same tokens — navy ink (`#0e2a47`), steel blue
-metadata (`#41618a`), tinted rules — and adds its own Aero-only variables
-(`--accent`, `--accent-border`, `--wm-*` for the wordmark sheet).
+index.css section 7) re-inks the same tokens — warm alabaster paper
+(`#faf8f5`), oat surfaces (`#f1ece1`), espresso ink (`#1a1917`), warm taupe
+metadata (`#66625a`) and sand rules (`#e2ddd2`).
 
 **Fonts** — one face, `--font-sans` (Geist), for headlines, body copy, labels,
 indices and metadata. `--font-label` aliases it for the label rules. It is
@@ -96,20 +96,20 @@ self-hosted via `@fontsource-variable`, imported in `src/main.tsx`.
 **The rules** — in dark mode, sections are divided with `1px` borders in
 `--rule`, never with boxes, shadows or tinted panels. `border-top` starts a
 section, `border-bottom` closes a table of rows, and `border-left` separates
-columns. The light theme keeps this structure and adds glass/gloss edges.
+columns. The light theme keeps this structure exactly, re-inked on warm paper.
 
 **Page titles and meta** — every route's title, description, canonical and
 JSON-LD lives in `src/seo.ts`; `scripts/prerender.mjs` writes it into the static
 HTML and `usePageMeta` applies it on client navigation. `index.html` holds the
 site-wide defaults and structured data. `public/favicon.svg` is the icon.
 
-**Two themes** — dark (the default identity) and a light mode that leans fully
-into Frutiger Aero: a fixed sky backdrop, frosted-glass nav and window chrome,
-and glossy capsule buttons in a `#6BB4F4` gradient that brightens towards the
-top rather than a flat fill. `data-theme="dark" | "light"` on `<html>` switches
-everything; a blocking script in `index.html` applies the stored choice before
-first paint (first visit follows the system), and the nav toggle stores an
-explicit choice in `localStorage`. `color-scheme` is set per theme, so
+**Two themes** — dark (the default identity) and a warm cream light mode: the
+same editorial sheet printed on alabaster with espresso ink. `data-theme="dark"
+| "light"` on `<html>` switches everything; a blocking script in `index.html`
+applies the stored choice before first paint (first visit follows the system),
+and the nav toggle stores an explicit choice in `localStorage`. Switching runs a
+View Transition that wipes the new theme in as a circle from the toggle, with a
+350ms colour sweep as the fallback. `color-scheme` is set per theme, so
 scrollbars and form controls follow suit.
 
 ## Deploying

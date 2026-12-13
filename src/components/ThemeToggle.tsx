@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useTheme } from '../hooks/useTheme'
 
 /**
@@ -8,12 +9,23 @@ import { useTheme } from '../hooks/useTheme'
  */
 export function ThemeToggle() {
   const { toggle } = useTheme()
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  // The new theme wipes in from the centre of this button, whether it was
+  // pressed with a pointer or reached with the keyboard.
+  const handleClick = () => {
+    const rect = buttonRef.current?.getBoundingClientRect()
+    toggle(
+      rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : undefined,
+    )
+  }
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       className="theme-toggle"
-      onClick={toggle}
+      onClick={handleClick}
       aria-label="Toggle color theme"
       title="Toggle color theme"
     >
