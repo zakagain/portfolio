@@ -113,6 +113,11 @@ export function getPageStructuredData(path: string): Record<string, unknown> {
       const live = project.links.find((link) => link.label === 'Live site')
       const source = project.links.find((link) => link.label === 'Source')
 
+      // Projects hosted on this site store a site-relative href; schema.org
+      // wants absolute URLs, so resolve those against the site origin.
+      const absolute = (href: string) =>
+        href.startsWith('/') ? `${SITE_URL}${href}` : href
+
       return {
         '@type': 'ListItem',
         position: index + 1,
@@ -120,8 +125,8 @@ export function getPageStructuredData(path: string): Record<string, unknown> {
           '@type': 'CreativeWork',
           name: project.title,
           ...(project.summary ? { description: project.summary } : {}),
-          ...(live ? { url: live.href } : {}),
-          ...(source ? { codeRepository: source.href } : {}),
+          ...(live ? { url: absolute(live.href) } : {}),
+          ...(source ? { codeRepository: absolute(source.href) } : {}),
           ...(project.tech.length > 0 ? { keywords: project.tech.join(', ') } : {}),
           creator: { '@id': PERSON_ID },
           ...(project.status === 'in-progress'

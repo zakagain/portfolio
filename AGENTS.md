@@ -8,6 +8,7 @@
 - Preview build: `npm run preview`
 - Verify before deploy: `npm run lint && npm run build`
 - Deploy (Cloudflare Pages, production): `npm run build && npx wrangler pages deploy dist --project-name=portfolio --branch=prod`
+- Update the token dashboard: `npm run update:tokens` (pulls zakagain/fake-tokens into `public/tokens`)
 
 ## Architecture
 - React 19 + TS + Vite + React Router SPA. All styling in `src/index.css` (CSS variables).
@@ -26,6 +27,7 @@
 - The Work page is a borderless index table: four columns (index, title, one-line summary, right-aligned `[TAGS]` + links), rows split by `border-bottom` only, `py-6` padding, and a `bg-white/[0.02]` hover tint with a 4px arrow shift. No card borders, no zoom.
 - Clicking a project title opens a chooser window (a portal on `document.body`, 32rem wide, centred over a dimmed page): macOS traffic lights in the title bar, the question, then one rule per destination. Only the red light closes it — the other two are `aria-hidden` scenery. Focus moves to the window, Tab is trapped, Escape or the red light dismisses it and returns focus to the title.
 - Content lives in `src/data/portfolio.ts`; components contain no copy.
+- `/tokens/` is a separate static app: `public/tokens` is a git submodule of github.com/zakagain/fake-tokens (its files sit at that repo's root). Vite copies `public/` into `dist/`, so the dashboard ships as plain files under `dist/tokens/` — no React route, no rewrite. Its HTML uses relative asset URLs (`styles.css`, `app.js`); keep them relative, because root-relative paths would break. `.gitmodules` tracks the URL, and a fresh clone needs `git submodule update --init`. Do not edit files inside the submodule from this repo.
 - Routes: `src/App.tsx`; nav links: `navLinks` in portfolio.ts (Work / Capabilities / Contact).
 - `/about`, `/skills` and `/experience` redirect to `/capabilities`, which holds the profile, toolkit and work history as sections. Each `.section` is a rule, a label, then the content — the section never doubles a rule with the content under it.
 - The toolkit is a four-column ruled list (three on tablet, one on phone); the last item spans the columns its row has left so the list always ends flush.

@@ -160,6 +160,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'fake-tokens',
+    title: 'Fake Tokens',
+    // Served from this site: `public/tokens` is a submodule of
+    // github.com/zakagain/fake-tokens, and Vite copies it to /tokens/.
+    summary: 'A token-usage dashboard, hosted here at /tokens.',
+    tech: ['HTML', 'JavaScript', 'CSS'],
+    status: 'live',
+    links: [
+      { label: 'Live site', href: '/tokens/' },
+      { label: 'Source', href: 'https://github.com/zakagain/fake-tokens', external: true },
+    ],
+  },
+  {
     id: 'hz',
     title: 'Hz',
     summary: 'Restorative audio therapy, for slowing down and starting again.',

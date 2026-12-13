@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { join, resolve } from 'node:path'
@@ -125,5 +125,13 @@ ${ROUTE_PATHS.map((path) => `  <url>\n    <loc>${getPageMeta(path).canonical}</l
 
 await writeFile(join(DIST, 'sitemap.xml'), sitemap)
 console.log('generated sitemap.xml')
+
+// Vite copies the whole `public/` folder, including the `public/tokens`
+// submodule's own `.git` pointer and `.gitignore`. Neither is part of the
+// dashboard, so keep them out of the deployed site.
+for (const name of ['.git', '.gitignore']) {
+  await rm(join(DIST, 'tokens', name), { force: true, recursive: true })
+}
+console.log('cleaned dist/tokens')
 
 console.log('done')

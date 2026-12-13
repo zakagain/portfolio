@@ -8,6 +8,12 @@
 /experience   /capabilities/  301
 /experience/  /capabilities/  301
 
+# The token dashboard is a plain static app copied from the
+# `public/tokens` submodule. It has its own index.html and relative assets, so
+# Cloudflare Pages serves it directly; no rewrite to the React app is needed.
+# Only add the slash so the page's relative asset URLs resolve from /tokens/.
+/tokens       /tokens/        301
+
 # No catch-all rewrite: prerendered routes are static files, and unknown paths
 # must fall through to 404.html so Cloudflare Pages serves a real 404 status
 # instead of a 200 soft-404.
