@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio styles — editorial base; dark (default) + warm cream light
+   Portfolio styles — editorial base; dark (default) + warm stone light
    --------------------------------------------------------------------------
    1. Design tokens (change these first — the whole site re-themes from here)
    2. Base + layout primitives
@@ -7,7 +7,7 @@
    4. Components (nav, hero, work, about, skills, timeline, contact, 404)
    5. Animation keyframes
    6. Responsive tweaks
-   7. Theme toggle + the light theme (warm cream, `data-theme="light"`)
+   7. Theme toggle + the light theme (warm stone, `data-theme="light"`)
    ========================================================================== */
 
 /* 1. Design tokens ======================================================== */
@@ -66,6 +66,14 @@
   --section-y-desktop: 96px;
   --section-y-tablet: 64px;
   --section-y-phone: 48px;
+
+  /* The band between the nav rule and the first hairline of a subpage. The
+     full section rhythm is meant for the middle of a page, not its top: the
+     opening rule should sit one step below the nav, not a screen away. The
+     home masthead sets its own distance (--hero-top). */
+  --page-top-desktop: 28px;
+  --page-top-tablet: 28px;
+  --page-top-phone: 24px;
 
   /* Distance from the nav rule to the top of the masthead name box. The
      glyphs' cap height sits a little below the box top, so the optical gap
@@ -258,7 +266,7 @@ a:hover {
      it hides and shows; the `vh` line is the fallback for older engines. */
   min-height: 100vh;
   min-height: 100dvh;
-  padding-block: var(--section-y-desktop);
+  padding-block: var(--page-top-desktop) var(--section-y-desktop);
   /* The measured footer height, with a sane fallback for the first frame
      before the ResizeObserver reports: the document is always tall enough that
      revealing the footer never shifts the page late. */
@@ -291,7 +299,6 @@ a:hover {
 /* Hairline rules draw themselves in from the left on mount: the rule is moved
    onto a 1px pseudo-element so the stroke can sweep without scaling its
    content. Replays on every mount, route changes included. */
-.page-header,
 .section,
 .metrics,
 .hero__socials,
@@ -311,7 +318,6 @@ a:hover {
   border-bottom: 0;
 }
 
-.page-header::before,
 .section::before,
 .metrics::before,
 .hero__socials::before,
@@ -457,12 +463,11 @@ a:hover {
   color: rgb(255 255 255 / 25%);
 }
 
-/* Page header: an index number, a headline and a lede, closed off with a
-   hairline before the content starts. */
+/* Page header: an index number, a headline and a lede. It draws no rule of
+   its own: the nav rule is the only line above it, so the heading starts
+   cleanly one band below the nav instead of under a second hairline. */
 .page-header {
   margin-block-end: var(--space-12);
-  padding-block-start: var(--space-4);
-  border-top: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -493,7 +498,6 @@ a:hover {
 .section {
   margin-block-start: var(--space-12);
   padding-block-start: var(--space-4);
-  border-top: 1px solid var(--rule);
 }
 
 .section .skill-grid,
@@ -909,8 +913,12 @@ a:hover {
   max-width: 36ch;
 }
 
+/* Hugs its own label: the aside is a flex column, so without this the jump
+   stretches to the column width and its underline draws a full-width line
+   with a strip of empty space under it. */
 .hero__jump {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: var(--space-2);
   margin-block-start: var(--space-5);
@@ -935,23 +943,30 @@ a:hover {
   transform: translateY(2px);
 }
 
+/* The social run: one tight band under the split, 16px above and below its
+   rule, so the links sit in the middle of the band instead of leaving a strip
+   under them. */
 .hero__socials {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-  margin-block-start: var(--space-8);
-  padding-block-start: var(--space-4);
-  border-top: 1px solid var(--rule);
+  margin-block-start: var(--space-4);
+  padding-block: var(--space-4);
   font-family: var(--font-label);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
 }
 
+/* Inline, not inline-flex: on a flex container the underline is drawn per
+   flex item, so it breaks at the gap before the arrow. An inline box draws
+   one continuous rule under the label, the spacing and the arrow. */
 .hero__socials a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline;
+}
+
+.hero__socials .arr {
+  margin-inline-start: 4px;
 }
 
 /* Metric band: one column per metric, sized to its own content so the
@@ -963,7 +978,7 @@ a:hover {
   grid-auto-columns: max-content;
   justify-content: start;
   gap: 0;
-  margin-block-start: var(--space-12);
+  margin-block-start: var(--space-4);
   border-top: 1px solid var(--rule);
 }
 
@@ -1710,9 +1725,9 @@ a:hover {
 /* The equalizer
    --------------------------------------------------------------------------
    Seven wide columns, edge to edge with no gap, all anchored to the bottom
-   line. Each bar is a gradient that dies into the black at its own top, runs
-   deep cobalt through its body and turns periwinkle-white where it meets the
-   edge. Each column stands at its own fixed height from `BAR_HEIGHTS` in
+   line. Each bar is a gradient that dies into the footer at its own top, runs
+   deep cobalt through its body and turns ice-cobalt where it meets the edge.
+   Each column stands at its own fixed height from `BAR_HEIGHTS` in
    Footer.tsx, so together they form one symmetrical stepped arch.
 
    Nothing here animates: no transform, no keyframes, no `will-change`. The
@@ -1735,7 +1750,8 @@ a:hover {
 
 /* Static column: the height arrives as `--bar-height` from BAR_HEIGHTS. The
    gradient is drawn against the column's own box, so every bar runs the same
-   black-to-white course whatever its height. */
+   course whatever its height: transparent at the top, deep cobalt through the
+   body, ice-cobalt at the base. */
 .footer__bar {
   position: relative;
   height: var(--bar-height, 50%);
@@ -2014,7 +2030,7 @@ a:hover {
   }
 
   .page {
-    padding-block: var(--section-y-tablet);
+    padding-block: var(--page-top-tablet) var(--section-y-tablet);
   }
 
   /* Three columns: the description drops to a second line under the title. */
@@ -2065,8 +2081,12 @@ a:hover {
     border-top: 1px solid var(--rule);
     padding-inline-start: 0;
     padding-block-start: var(--space-4);
+    padding-block-end: 0;
     margin-block-start: var(--space-6);
   }
+
+  /* Stacked, the jump sits right above the social rule: 16px above the rule
+     and 16px from the rule to the links, the same band as desktop. */
 }
 
 @media (max-width: 639px) {
@@ -2118,7 +2138,7 @@ a:hover {
   }
 
   .page {
-    padding-block: var(--section-y-phone);
+    padding-block: var(--page-top-phone) var(--section-y-phone);
   }
 
   .nav__inner {
@@ -2329,64 +2349,88 @@ a:hover {
 }
 
 /* Light theme: re-ink the tokens -------------------------------------------
-   Warm alabaster paper, espresso ink and sand hairlines. The whole site —
-   nav, tables, timelines, chooser, the lot — re-themes from these five values,
-   so there is no second material system to keep in step. */
+   Warm stone and cobalt-blue: limestone paper, putty surfaces, warm stone
+   hairlines, carbon ink and one blueprint accent. The whole site — nav,
+   tables, timelines, chooser, the lot — re-themes from these values, so there
+   is no second material system to keep in step. */
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Warm alabaster, never a pure white glare. */
-  --bg: #faf8f5;
-  /* Oat cream for the one raised surface (the project chooser). */
-  --surface: #f1ece1;
+  /* Warm limestone, never a pure white glare. */
+  --bg: #f7f6f2;
+  /* Putty / travertine for the one raised surface (the project chooser). */
+  --surface: #efece6;
 
-  /* Espresso ink: crisp contrast without a hard black. */
-  --fg: #1a1917;
-  --fg-2: #66625a;
+  /* Deep carbon ink and a cool slate-taupe for metadata. */
+  --fg: #141619;
+  --fg-2: #5a5e66;
 
-  /* Warm sand rules. */
-  --rule: #e2ddd2;
+  /* Warm stone hairlines. */
+  --rule: #dfddd6;
 
-  /* The curtain lifts off the footer on the softest warm shadow and a pale
-     sand edge, so the seam is crisp but never muddy. */
-  --curtain-edge: #ebe6dc;
-  --curtain-shadow: 0 12px 32px rgb(26 25 23 / 6%);
+  /* The accent: cobalt ink, darkening one step on hover. It marks interactive
+     links and focus rings, and nothing decorative. */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
 
-  /* The footer shares the page's own cream, so the sheet and the base read as
-     one surface. Only the bars carry colour: pale honey and apricot lit from
-     below by a golden cream. */
-  --ftr-bg: #faf8f5;
-  --ftr-fg: #1a1917;
-  --ftr-fg-2: #66625a;
-  --ftr-rule: #ebe6dc;
-  --ftr-bar-a: #f6c892;
-  --ftr-bar-b: rgb(245 184 118 / 35%);
-  --ftr-bar-hot: rgb(253 230 196 / 75%);
-  --ftr-bar-tip: #fffbf4;
-  --ftr-bloom: rgb(245 184 118 / 22%);
-  --ftr-bar-line: rgb(26 25 23 / 5%);
+  /* The curtain lifts off the footer on the softest carbon shadow and a pale
+     stone edge, so the seam is crisp but never muddy. */
+  --curtain-edge: #e4e2dc;
+  --curtain-shadow: 0 12px 32px rgb(20 22 25 / 6%);
 
-  /* On cream the grain multiplies instead of overlaying: the speckle prints
-     as ink into the paper and the bars gain a risograph tooth. */
+  /* The footer shares the page's own limestone, so the sheet and the base read
+     as one surface. Only the bars carry colour: a crisp architectural cobalt,
+     clear at the top and ice-bright where it meets the bottom edge. */
+  --ftr-bg: #f7f6f2;
+  --ftr-fg: #141619;
+  --ftr-fg-2: #5a5e66;
+  --ftr-rule: #dfddd6;
+  --ftr-bar-a: rgb(37 99 235 / 28%);
+  --ftr-bar-b: rgb(29 78 216 / 48%);
+  --ftr-bar-hot: rgb(191 219 254 / 85%);
+  --ftr-bar-tip: #eff6ff;
+  --ftr-bloom: rgb(147 197 253 / 22%);
+  --ftr-bar-line: rgb(20 22 25 / 6%);
+
+  /* On limestone the grain multiplies instead of overlaying: the speckle
+     prints as ink into the stone and the bars gain a technical tooth. */
   --ftr-grain-opacity: 0.4;
   --ftr-grain-blend: multiply;
 }
 
+/* Light theme: the cobalt accent on links and focus ------------------------
+   The base sheet keeps links in the primary tone with a quiet underline. On
+   limestone that underline takes the blueprint cobalt, and a focused control
+   draws its ring in the same ink. */
+
+:root[data-theme='light'] a {
+  text-decoration-color: var(--accent);
+}
+
+:root[data-theme='light'] a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+:root[data-theme='light'] :where(a, button, [tabindex]):focus-visible {
+  outline-color: var(--accent);
+}
+
 /* Light theme: selection and the white hairlines ---------------------------
    The base sheet underlines a few things with white at 30% (buttons, the hero
-   jump, the contact profile, the tags separator, the row hover). On cream
-   those vanish, so they are re-inked with warm ink at the same strength. */
+   jump, the contact profile, the tags separator, the row hover). On limestone
+   those vanish, so they are re-inked with carbon ink at the same strength. */
 
 :root[data-theme='light'] ::selection {
-  background: #e2ddd2;
-  color: #1a1917;
+  background: #dfddd6;
+  color: #141619;
 }
 
 :root[data-theme='light'] .button,
 :root[data-theme='light'] .hero__jump,
 :root[data-theme='light'] .contact__profile {
-  border-bottom-color: rgb(26 25 23 / 30%);
+  border-bottom-color: rgb(20 22 25 / 30%);
 }
 
 :root[data-theme='light'] .button--primary {
@@ -2394,50 +2438,50 @@ a:hover {
 }
 
 :root[data-theme='light'] .tags li + li::before {
-  color: rgb(26 25 23 / 28%);
+  color: rgb(20 22 25 / 28%);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme='light'] .project-row:hover {
-    background-color: rgb(26 25 23 / 3%);
+    background-color: rgb(20 22 25 / 3%);
   }
 }
 
 :root[data-theme='light'] .project-row:has(:focus-visible) {
-  background-color: rgb(26 25 23 / 3%);
+  background-color: rgb(20 22 25 / 3%);
 }
 
-/* Light theme: the chooser — a warm oat page over a warm scrim ------------- */
+/* Light theme: the chooser — a putty page over a carbon scrim -------------- */
 
 :root[data-theme='light'] .project-overlay {
-  background: rgb(26 25 23 / 40%);
+  background: rgb(20 22 25 / 40%);
 }
 
 :root[data-theme='light'] .project-overlay__window {
   background: var(--surface);
   border-color: var(--rule);
-  box-shadow: 0 30px 60px -20px rgb(26 25 23 / 45%);
+  box-shadow: 0 30px 60px -20px rgb(20 22 25 / 45%);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme='light'] .project-overlay__option:hover {
-    background: rgb(26 25 23 / 4%);
+    background: rgb(20 22 25 / 4%);
   }
 }
 
 :root[data-theme='light'] .project-overlay__option:has(:focus-visible) {
-  background: rgb(26 25 23 / 4%);
+  background: rgb(20 22 25 / 4%);
 }
 
-/* Light theme: 404 — the glitch flash is espresso ink, not white ----------- */
+/* Light theme: 404 — the glitch flash is carbon ink, not white ------------- */
 
 :root[data-theme='light'] .not-found__code {
-  --glitch-flash: #1a1917;
+  --glitch-flash: #141619;
 }
 
-/* The footer keeps its black, cobalt-lit base in both themes, so the curtain
-   always lands on something with weight. Its top hairline is the footer's own
-   rule, not the page rule. */
+/* The footer keeps its black, cobalt-lit base in dark, so the curtain always
+   lands on something with weight. Its top hairline is the footer's own rule,
+   not the page rule. */
 
 .footer::before {
   background: var(--ftr-rule);

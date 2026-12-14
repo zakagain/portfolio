@@ -8,7 +8,7 @@ export type ThemeOrigin = { x: number; y: number }
 const STORAGE_KEY = 'portfolio-theme'
 const THEME_COLOR: Record<Theme, string> = {
   dark: '#050505',
-  light: '#faf8f5',
+  light: '#f7f6f2',
 }
 
 /** How long the fallback colour sweep lasts — a little past the transition. */

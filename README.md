@@ -85,9 +85,10 @@ dark palette is deliberately narrow and monochrome: `--bg` is `#050505`, `--fg` 
 `--rule` is `rgb(255 255 255 / 10%)` — the hairline every section is divided
 with. Links are the primary tone with an underline rather than a colour, so
 there is no accent to change. The light theme (`:root[data-theme='light']`,
-index.css section 7) re-inks the same tokens — warm alabaster paper
-(`#faf8f5`), oat surfaces (`#f1ece1`), espresso ink (`#1a1917`), warm taupe
-metadata (`#66625a`) and sand rules (`#e2ddd2`).
+index.css section 7) re-inks the same tokens — warm limestone paper
+(`#f7f6f2`), putty surfaces (`#efece6`), deep carbon ink (`#141619`), cool
+slate-taupe metadata (`#5a5e66`), warm stone rules (`#dfddd6`) and a cobalt
+ink accent (`#1d4ed8`, hover `#1e40af`) on link underlines and focus rings.
 
 **Fonts** — one face, `--font-sans` (Geist), for headlines, body copy, labels,
 indices and metadata. `--font-label` aliases it for the label rules. It is
