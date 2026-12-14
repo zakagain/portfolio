@@ -84,7 +84,8 @@
   /* Footer re-inking. Dark is a pure-black block with an electric-blue
      equalizer rising from its foot edge; the light theme flips it to a white
      sheet with soft sky-blue bars. Every footer colour comes from here. */
-  --ftr-bg: #000000;
+  /* A hair off pure black, so the grain blend has something to bite into. */
+  --ftr-bg: #08080a;
   --ftr-fg: #f4f4f0;
   --ftr-fg-2: #7a7a7a;
   --ftr-rule: rgb(255 255 255 / 12%);
@@ -94,6 +95,14 @@
   --ftr-bar-tip: #eef2ff;
   --ftr-bloom: rgb(37 54 232 / 55%);
   --ftr-bar-line: rgb(255 255 255 / 6%);
+  /* Print grain. The noise itself is an inline SVG filter in Footer.tsx, so it
+     is drawn at native screen resolution — one sharp speckle per pixel — and
+     never scaled like a tiled background image. These two tokens only set how
+     strongly it lands: the dark block overlays it so the cobalt gradients and
+     the near-black base break up into ink; the light block multiplies it into
+     the cream like paper. */
+  --ftr-grain-opacity: 0.55;
+  --ftr-grain-blend: overlay;
 
   /* The curtain: the page sheet that slides up over the fixed footer. It
      carries an opaque fill, a hairline edge and a drop shadow so the lift
@@ -250,7 +259,10 @@ a:hover {
   min-height: 100vh;
   min-height: 100dvh;
   padding-block: var(--section-y-desktop);
-  margin-block-end: var(--footer-height, 0px);
+  /* The measured footer height, with a sane fallback for the first frame
+     before the ResizeObserver reports: the document is always tall enough that
+     revealing the footer never shifts the page late. */
+  margin-block-end: var(--footer-height, 360px);
   background-color: var(--bg);
   border-bottom: 1px solid var(--curtain-edge);
   box-shadow: var(--curtain-shadow);
@@ -1619,10 +1631,26 @@ a:hover {
   padding-block: calc(var(--space-12) + var(--space-2)) 0;
   background: var(--ftr-bg);
   color: var(--ftr-fg-2);
+  /* Hidden until the sheet can expose it (see .footer--visible). The page
+     fades in from transparent on mount and on every route change, so a footer
+     painted beneath it would flash through for the length of that fade.
+     Opacity only, never visibility: the links must stay in the tab order and
+     in the accessibility tree, and the focus handler below brings the page to
+     the end so they are seen as soon as they take focus. */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.footer--visible {
+  opacity: 1;
   pointer-events: auto;
 }
 
 .footer__inner {
+  /* Above the grain, so the copy and the links stay crisp and clickable. */
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1681,23 +1709,22 @@ a:hover {
 
 /* The equalizer
    --------------------------------------------------------------------------
-   One column per bar, edge to edge with no gap, all anchored to the bottom
+   Seven wide columns, edge to edge with no gap, all anchored to the bottom
    line. Each bar is a gradient that dies into the black at its own top, runs
    deep cobalt through its body and turns periwinkle-white where it meets the
-   edge. Each column carries its own slow duration and negative delay, so the
-   wave breathes like a tide and never falls into step.
+   edge. Each column stands at its own fixed height from `BAR_HEIGHTS` in
+   Footer.tsx, so together they form one symmetrical stepped arch.
 
-   Two properties animate on the compositor: `transform` for the wave, and
-   `opacity` with `filter: brightness()` for the twinkle. The twinkle lives
-   inside each column, on its own short clock, so the light moves as many
-   independent cells and never as one sheet crossing the band. A single
-   hairline on each column's leading edge keeps the bars architectural.
+   Nothing here animates: no transform, no keyframes, no `will-change`. The
+   block costs nothing on the compositor once it is painted, and the only
+   motion left in the footer is the grain settling as the curtain lifts. A
+   single hairline on each column's leading edge keeps the bars architectural.
    -------------------------------------------------------------------------- */
 
 .footer__bars {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--bar-count, 14), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--bar-count, 7), minmax(0, 1fr));
   align-items: end;
   gap: 0;
   /* A tall band on a desktop display, so the equalizer reads as the foot of
@@ -1706,11 +1733,12 @@ a:hover {
   margin-block-start: calc(var(--space-12) + var(--space-6));
 }
 
+/* Static column: the height arrives as `--bar-height` from BAR_HEIGHTS. The
+   gradient is drawn against the column's own box, so every bar runs the same
+   black-to-white course whatever its height. */
 .footer__bar {
   position: relative;
-  height: 100%;
-  transform-origin: bottom center;
-  transform: scaleY(var(--bar-min, 0.24));
+  height: var(--bar-height, 50%);
   background: linear-gradient(
     180deg,
     rgb(0 0 0 / 0%) 0%,
@@ -1719,47 +1747,12 @@ a:hover {
     var(--ftr-bar-hot) 95%,
     var(--ftr-bar-tip) 100%
   );
-  will-change: transform, opacity, filter;
-  animation:
-    footer-bar-wave var(--bar-dur, 14s) cubic-bezier(0.4, 0, 0.2, 1)
-      var(--bar-delay, 0s) infinite,
-    footer-bar-glow var(--bar-glow, 6s) ease-in-out calc(var(--bar-delay, 0s) * 0.35)
-      infinite;
 }
 
 /* The hairline between adjacent columns: 1px of white at 4%, painted inside
-   the bar so a scaled column never loses it. */
+   the bar so it sits on the seam and never widens the column. */
 .footer__bar + .footer__bar {
   box-shadow: inset 1px 0 0 var(--ftr-bar-line);
-}
-
-/* Trough to crest: the bar slows at both ends the way a surface does, with
-   no corner at the turnaround. */
-@keyframes footer-bar-wave {
-  0%,
-  100% {
-    transform: scaleY(var(--bar-min, 0.24));
-  }
-
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-/* The twinkle: every column dips and lifts on its own short clock — a soft
-   fall to 75% and a warm lift to 120% brightness — so neighbouring bars breathe
-   in and out of step and no edge ever crosses the band. */
-@keyframes footer-bar-glow {
-  0%,
-  100% {
-    opacity: 0.75;
-    filter: brightness(0.95);
-  }
-
-  50% {
-    opacity: 1;
-    filter: brightness(1.2);
-  }
 }
 
 /* The bloom: a wide, blurred wash of the same cobalt-indigo sitting on the
@@ -1790,14 +1783,28 @@ a:hover {
   opacity: 0.72;
 }
 
+/* The print grain
+   --------------------------------------------------------------------------
+   One static sheet of SVG-filtered noise over the whole block, above the bars
+   and below the link line. The filter draws into the footer's own pixel grid,
+   so the speckle stays 1px sharp instead of being scaled by a background size.
+   It never animates: the noise is rasterised once. Pointer events are off, so
+   every link underneath stays live. */
+.footer__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: var(--ftr-grain-opacity);
+  mix-blend-mode: var(--ftr-grain-blend);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  /* Hold the tide where it stands: the columns keep their own low marks at
-     full, even brightness. */
-  .footer__bar {
-    animation: none;
-    opacity: 1;
-    filter: none;
-    transform: scaleY(var(--bar-min, 0.24));
+  .footer {
+    transition: none;
   }
 }
 
@@ -2359,6 +2366,11 @@ a:hover {
   --ftr-bar-tip: #fffbf4;
   --ftr-bloom: rgb(245 184 118 / 22%);
   --ftr-bar-line: rgb(26 25 23 / 5%);
+
+  /* On cream the grain multiplies instead of overlaying: the speckle prints
+     as ink into the paper and the bars gain a risograph tooth. */
+  --ftr-grain-opacity: 0.4;
+  --ftr-grain-blend: multiply;
 }
 
 /* Light theme: selection and the white hairlines ---------------------------

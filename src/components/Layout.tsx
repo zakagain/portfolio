@@ -31,7 +31,9 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <Footer />
+      {/* The footer hides itself again on every route change: the sheet starts
+          its fade from transparent, so nothing may sit visible beneath it. */}
+      <Footer route={pathname} />
     </>
   )
 }
