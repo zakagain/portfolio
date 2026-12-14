@@ -20,7 +20,7 @@ const WEBSITE_ID = `${SITE_URL}/#website`
 const OG_IMAGE = `${SITE_URL}/og.png`
 
 export const DEFAULT_DESCRIPTION =
-  'Portfolio of Zakariya Khalid, a UK-based design engineer and Head of Software at Orca Systems — fast interfaces, full-stack web apps and self-hosted infrastructure.'
+  'Portfolio of Zakariya Khalid, a UK design engineer and Head of Software at Orca Systems: fast interfaces, web apps and self-hosted infrastructure.'
 
 /** Robots directive for indexable pages. Large previews help rich results. */
 export const INDEXABLE_ROBOTS =
@@ -42,12 +42,12 @@ const PAGE_META: Record<string, PageMeta> = {
   '/work/': {
     title: `Work — Selected Projects by ${SITE_NAME}`,
     description:
-      'Selected projects by Zakariya Khalid — web apps, command-line tools and self-hosted experiments, with links to each live site and its source.',
+      'Selected work by Zakariya Khalid: web apps, command-line tools and self-hosted experiments, with links to each live site and its source.',
   },
   '/capabilities/': {
     title: `Capabilities — Design Engineering by ${SITE_NAME}`,
     description:
-      'How Zakariya Khalid works as an independent design engineer: full-stack web apps, interface design and self-hosted infrastructure, plus toolkit and experience.',
+      'How Zakariya Khalid works as an independent design engineer: full-stack web apps, interface design and self-hosted infrastructure.',
   },
   '/contact/': {
     title: `Contact — ${SITE_NAME}`,
