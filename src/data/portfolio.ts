@@ -76,9 +76,7 @@ export const navLinks = [
  * The lines are separate so the abstract keeps its editorial shape.
  */
 export const hero = {
-  // The hyphens are non-breaking (U+2011): the statement is set huge and
-  // balanced, and "full-stack" must never split across two lines.
-  statement: 'I build fast interfaces, full‑stack web apps and self‑hosted infrastructure.',
+  statement: "I don't really know what I'm doing, I just like making things.",
   abstract: [
     'An independent design engineer based in the United Kingdom.',
     'Currently Head of Software at Orca Systems.',
