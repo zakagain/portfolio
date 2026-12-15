@@ -271,7 +271,7 @@ a:hover {
      it hides and shows; the `vh` line is the fallback for older engines. */
   min-height: 100vh;
   min-height: 100dvh;
-  padding-block: var(--page-top-desktop) var(--section-y-desktop);
+  padding-block: var(--page-top-desktop) var(--space-12);
   /* The measured footer height, with a sane fallback for the first frame
      before the ResizeObserver reports: the document is always tall enough that
      revealing the footer never shifts the page late. */
@@ -2008,7 +2008,7 @@ a:hover {
   }
 
   .page {
-    padding-block: var(--page-top-tablet) var(--section-y-tablet);
+    padding-block: var(--page-top-tablet) var(--space-8);
   }
 
   /* Three columns: the description drops to a second line under the title. */
@@ -2116,7 +2116,7 @@ a:hover {
   }
 
   .page {
-    padding-block: var(--page-top-phone) var(--section-y-phone);
+    padding-block: var(--page-top-phone) var(--space-6);
   }
 
   .nav__inner {
