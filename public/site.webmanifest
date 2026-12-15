@@ -4,8 +4,8 @@
   "description": "Portfolio of Zakariya Khalid, a UK-based design engineer and Head of Software at Orca Systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#0e1014",
+  "theme_color": "#0e1014",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2026-11" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050505" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1014" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2" />
     <script>
       // Applies the stored theme before first paint so prerendered pages never
@@ -36,7 +36,7 @@
         // so browser chrome matches even when the user toggled manually.
         var metas = document.querySelectorAll('meta[name="theme-color"]')
         for (var i = 0; i < metas.length; i++) {
-          metas[i].setAttribute('content', theme === 'light' ? '#f7f6f2' : '#050505')
+          metas[i].setAttribute('content', theme === 'light' ? '#f7f6f2' : '#0e1014')
         }
       } catch (error) {
         document.documentElement.dataset.theme = 'dark'

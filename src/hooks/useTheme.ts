@@ -7,7 +7,7 @@ export type ThemeOrigin = { x: number; y: number }
 
 const STORAGE_KEY = 'portfolio-theme'
 const THEME_COLOR: Record<Theme, string> = {
-  dark: '#050505',
+  dark: '#0e1014',
   light: '#f7f6f2',
 }
 

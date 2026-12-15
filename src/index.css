@@ -13,20 +13,24 @@
 /* 1. Design tokens ======================================================== */
 
 :root {
-  /* Surfaces. One black sheet and nothing raised off it: every block sits on
-     the page plane and is separated with hairlines rather than boxes. The
-     one raised thing is the project chooser, which sits on `--surface`. */
-  --bg: #050505;
-  --surface: #050505;
+  /* Surfaces. A matte architectural charcoal sheet: every block sits on the
+     page plane and is separated with hairlines rather than boxes. The one
+     raised thing is the project chooser, which sits on `--surface`. */
+  --bg: #0e1014;
+  --surface: #15181f;
+  /* Top-down ambient sheen on <main>: one hue, like soft overhead studio light
+     on matte dark aluminium. Fully opaque, so the fixed footer never bleeds
+     through. The light theme turns it off. */
+  --page-sheen: radial-gradient(120% 70% at 50% 0%, #171b22 0%, #0e1014 65%);
 
   /* Two text tones and no more. Headlines and body copy are the primary
-     tone; metadata, labels and indices drop to the secondary one. Links are
-     the primary tone too — there is no accent colour to change. */
-  --fg: #f4f4f0;
-  --fg-2: #737373;
+     off-white; metadata, labels and indices drop to the cool slate secondary
+     tone. Links are the primary tone too — there is no accent colour to change. */
+  --fg: #f1f3f5;
+  --fg-2: #8e95a2;
 
-  /* The hairline: one pixel of white at 10%. The only divider on the site. */
-  --rule: rgb(255 255 255 / 10%);
+  /* The hairline: one pixel of slate. The only divider on the site. */
+  --rule: #222630;
 
   /* One typeface carries the whole site: Geist sets the headlines and body
      copy, and the labels, indices and metadata too. Self-hosted woff2, so
@@ -89,11 +93,12 @@
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Footer re-inking. Dark is a pure-black block with an electric-blue
-     equalizer rising from its foot edge; the light theme flips it to a white
-     sheet with soft sky-blue bars. Every footer colour comes from here. */
-  /* A hair off pure black, so the grain blend has something to bite into. */
-  --ftr-bg: #08080a;
+  /* Footer re-inking. Dark is a deep charcoal block, a touch deeper than the
+     page sheet, with an electric-blue equalizer rising from its foot edge; the
+     light theme flips it to a white sheet with soft sky-blue bars. Every
+     footer colour comes from here. */
+  /* Deeper than `--bg`, so the cobalt bars and grain still pop against it. */
+  --ftr-bg: #0b0d11;
   --ftr-fg: #f4f4f0;
   --ftr-fg-2: #7a7a7a;
   --ftr-rule: rgb(255 255 255 / 12%);
@@ -272,6 +277,7 @@ a:hover {
      revealing the footer never shifts the page late. */
   margin-block-end: var(--footer-height, 360px);
   background-color: var(--bg);
+  background-image: var(--page-sheen, none);
   border-bottom: 1px solid var(--curtain-edge);
   box-shadow: var(--curtain-shadow);
   animation: page-in var(--motion-base) var(--ease-standard) both;
@@ -2359,6 +2365,8 @@ a:hover {
 
   /* Warm limestone, never a pure white glare. */
   --bg: #f7f6f2;
+  /* The dark sheen is dark only: light stays one flat printed sheet. */
+  --page-sheen: none;
   /* Putty / travertine for the one raised surface (the project chooser). */
   --surface: #efece6;
 

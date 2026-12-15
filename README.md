@@ -80,9 +80,10 @@ destination (shown with the arrow), any others sit beside it as small word
 links. Clicking a project title opens a small window with every destination.
 
 **Colours** — the `--*` custom properties at the top of `src/index.css`. The
-dark palette is deliberately narrow and monochrome: `--bg` is `#050505`, `--fg` is
-`#f4f4f0` for headlines and body copy, `--fg-2` is `#737373` for metadata, and
-`--rule` is `rgb(255 255 255 / 10%)` — the hairline every section is divided
+dark palette is deliberately narrow and monochrome: `--bg` is `#0e1014`
+with a single-hue top-down sheen on `<main>`, `--surface` is `#15181f`,
+`--fg` is `#f1f3f5` for headlines and body copy, `--fg-2` is `#8e95a2` for
+metadata, and `--rule` is `#222630` — the hairline every section is divided
 with. Links are the primary tone with an underline rather than a colour, so
 there is no accent to change. The light theme (`:root[data-theme='light']`,
 index.css section 7) re-inks the same tokens — warm limestone paper
