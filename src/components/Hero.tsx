@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { CSSProperties, ReactNode } from 'react'
-import { hero, metrics, profile, socials } from '../data/portfolio'
+import { hero, metrics, profile } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 const ORCA_SYSTEMS = 'Orca Systems'
@@ -75,22 +75,6 @@ export function Hero() {
           </Link>
         </div>
       </div>
-
-      <ul className="hero__socials">
-        {socials.map((social) => (
-          <li key={social.label}>
-            <a
-              href={social.href}
-              target={social.external ? '_blank' : undefined}
-              rel={social.external ? 'me noopener noreferrer' : undefined}
-            >
-              {social.label}
-              {/* Only links that leave the site get the "opens elsewhere" cue. */}
-              {social.external ? <span className="arr" aria-hidden="true">↗</span> : null}
-            </a>
-          </li>
-        ))}
-      </ul>
 
       <dl className="metrics">
         {metrics.map((metric) => (

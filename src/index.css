@@ -307,7 +307,6 @@ a:hover {
    content. Replays on every mount, route changes included. */
 .section,
 .metrics,
-.hero__socials,
 .facts,
 .contact__links,
 .project-list,
@@ -326,7 +325,6 @@ a:hover {
 
 .section::before,
 .metrics::before,
-.hero__socials::before,
 .facts::before,
 .contact__links::before,
 .project-list::before,
@@ -947,32 +945,6 @@ a:hover {
 
 .hero__jump:hover .arr {
   transform: translateY(2px);
-}
-
-/* The social run: one tight band under the split, 16px above and below its
-   rule, so the links sit in the middle of the band instead of leaving a strip
-   under them. */
-.hero__socials {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-  margin-block-start: var(--space-4);
-  padding-block: var(--space-4);
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-}
-
-/* Inline, not inline-flex: on a flex container the underline is drawn per
-   flex item, so it breaks at the gap before the arrow. An inline box draws
-   one continuous rule under the label, the spacing and the arrow. */
-.hero__socials a {
-  display: inline;
-}
-
-.hero__socials .arr {
-  margin-inline-start: 4px;
 }
 
 /* Metric band: one column per metric, sized to its own content so the
