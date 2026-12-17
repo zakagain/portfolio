@@ -1274,7 +1274,6 @@ a:hover {
   font-size: var(--text-xs);
   line-height: 1.6;
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--fg-2);
   white-space: nowrap;
 }

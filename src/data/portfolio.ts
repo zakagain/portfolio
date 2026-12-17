@@ -103,6 +103,25 @@ export const bio = {
 
 export const projects: Project[] = [
   {
+    id: 'orca-console',
+    title: 'Orca Console',
+    summary: 'The web interface for your Orca. Currently a UI prototype in development.',
+    tech: ['TypeScript', 'CSS'],
+    status: 'in-progress',
+    links: [
+      {
+        label: 'Live site',
+        href: 'https://orca-systems.github.io/orca-console/',
+        external: true,
+      },
+      {
+        label: 'Source',
+        href: 'https://github.com/orca-systems/orca-console',
+        external: true,
+      },
+    ],
+  },
+  {
     id: 'premiere-tui',
     title: 'Premiere TUI',
     summary: 'Scaffold Premiere Pro projects instantly.',

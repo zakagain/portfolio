@@ -156,16 +156,20 @@ export function Projects() {
 
               <div className="project-row__title-wrap">
                 <h2 className="project-row__title">
-                  <button
-                    type="button"
-                    className="project-row__trigger"
-                    data-project-trigger={project.id}
-                    aria-haspopup="dialog"
-                    aria-expanded={openIndex === index}
-                    onClick={() => setOpenIndex(index)}
-                  >
-                    {project.title}
-                  </button>
+                  {project.links.length > 0 ? (
+                    <button
+                      type="button"
+                      className="project-row__trigger"
+                      data-project-trigger={project.id}
+                      aria-haspopup="dialog"
+                      aria-expanded={openIndex === index}
+                      onClick={() => setOpenIndex(index)}
+                    >
+                      {project.title}
+                    </button>
+                  ) : (
+                    project.title
+                  )}
                 </h2>
               </div>
 
@@ -174,7 +178,7 @@ export function Projects() {
               <div className="project-row__aside">
                 {project.tech.length > 0 ? (
                   <p className="project-row__tags">
-                    [{project.tech.map((item) => item.toUpperCase()).join(' / ')}]
+                    [{project.tech.join(' / ')}]
                   </p>
                 ) : null}
 
