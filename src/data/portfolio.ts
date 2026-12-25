@@ -80,7 +80,6 @@ export const hero = {
   abstract: [
     'An independent design engineer based in the United Kingdom.',
     'Currently Head of Software at Orca Systems.',
-    'One person, full stack — interface to infrastructure.',
   ],
   jump: { label: 'View My Work', to: '/work/' },
 } as const
