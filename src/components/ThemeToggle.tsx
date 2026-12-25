@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import type { MouseEvent } from 'react'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { useTheme } from '../hooks/useTheme'
 
 /**
@@ -9,22 +10,20 @@ import { useTheme } from '../hooks/useTheme'
  */
 export function ThemeToggle() {
   const { toggle } = useTheme()
-  const buttonRef = useRef<HTMLButtonElement>(null)
 
   // The new theme wipes in from the centre of this button, whether it was
   // pressed with a pointer or reached with the keyboard.
-  const handleClick = () => {
-    const rect = buttonRef.current?.getBoundingClientRect()
-    toggle(
-      rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : undefined,
-    )
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    toggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }
 
   return (
-    <button
-      ref={buttonRef}
+    <GlassButton
       type="button"
-      className="theme-toggle"
+      size="sm"
+      material="tinted"
+      className="theme-toggle w-8 !px-0 bg-[var(--surface)] text-[var(--fg)]"
       onClick={handleClick}
       aria-label="Toggle color theme"
       title="Toggle color theme"
@@ -62,6 +61,6 @@ export function ThemeToggle() {
       >
         <path d="M20.4 13.2A8.5 8.5 0 1 1 10.8 3.6a7 7 0 0 0 9.6 9.6Z" />
       </svg>
-    </button>
+    </GlassButton>
   )
 }

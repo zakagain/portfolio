@@ -82,7 +82,7 @@ export const hero = {
     'Currently Head of Software at Orca Systems.',
     'One person, full stack — interface to infrastructure.',
   ],
-  jump: { label: 'View Selected Index', to: '/work/' },
+  jump: { label: 'View My Work', to: '/work/' },
 } as const
 
 export const bio = {

@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { navLinks, profile } from '../data/portfolio'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -14,13 +15,20 @@ function NavLinkItem({ to, label }: { to: string; label: string }) {
 
   return (
     <li>
-      <a
-        className={active ? 'nav__link nav__link--active' : 'nav__link'}
-        href={to}
-        suppressHydrationWarning
+      <GlassButton
+        asChild
+        size="sm"
+        material="tinted"
+        className={
+          active
+            ? 'bg-[var(--fg)] text-[var(--bg)]'
+            : 'bg-[var(--surface)] text-[var(--fg)]'
+        }
       >
-        {label}
-      </a>
+        <Link to={to} aria-current={active ? 'page' : undefined}>
+          {label}
+        </Link>
+      </GlassButton>
     </li>
   )
 }

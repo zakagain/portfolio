@@ -1,3 +1,13 @@
+/* Tailwind utilities for the Liquid Glass kit (theme + utilities only, no
+   preflight: the portfolio's own base styles stay in charge). */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Let the kit's dark: classes follow the site's theme attribute, so glass
+   controls re-ink with the page instead of the system colour scheme. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /* ==========================================================================
    Portfolio styles — editorial base; dark (default) + warm stone light
    --------------------------------------------------------------------------
@@ -225,9 +235,18 @@ ol {
   list-style: none;
 }
 
+/* Buttons inherit the page face: Tailwind's preflight is off so the editorial
+   base stays in charge. */
+@layer base {
+  button {
+    font: inherit;
+  }
+}
+
 /* Links are the primary tone with an underline; hover deepens the rule
-   rather than changing colour, so the palette stays two-tone. */
-a {
+   rather than changing colour, so the palette stays two-tone. Glass controls
+   are left out: the kit's own button/link styling owns them. */
+:where(a:not([data-glass-host]):not([data-glass-host] *)) {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--fg-2);
@@ -238,11 +257,16 @@ a {
     text-decoration-color var(--motion-fast) var(--ease-standard);
 }
 
-a:hover {
+:where(a:not([data-glass-host]):not([data-glass-host] *):hover) {
   text-decoration-color: var(--fg);
 }
 
-:where(a, button, [tabindex]):focus-visible {
+/* A router link styled as a glass button keeps the button's look. */
+a[data-glass-host] {
+  text-decoration: none;
+}
+
+:where(a, button, [tabindex]):not([data-glass-host], [data-glass-host] *, [data-glass-popup], [data-glass-popup] *):focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 3px;
   border-radius: 0;
@@ -308,9 +332,7 @@ a:hover {
 .section,
 .metrics,
 .facts,
-.contact__links,
 .project-list,
-.project-overlay__options,
 .footer,
 .timeline,
 .not-found__log {
@@ -326,9 +348,7 @@ a:hover {
 .section::before,
 .metrics::before,
 .facts::before,
-.contact__links::before,
 .project-list::before,
-.project-overlay__options::before,
 .footer::before,
 .timeline::before,
 .not-found__log::before {
@@ -399,52 +419,6 @@ a:hover {
 }
 
 /* 3. Shared bits ========================================================== */
-
-/* Buttons
-   --------------------------------------------------------------------------
-   Not a box: an underlined label, the way a print index sets a jump.
-   -------------------------------------------------------------------------- */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding-block: 2px;
-  border: 0;
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 0;
-  background: none;
-  color: var(--fg);
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  line-height: 1.6;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    border-color var(--motion-fast) var(--ease-standard),
-    color var(--motion-fast) var(--ease-standard);
-}
-
-.button:hover {
-  border-bottom-color: var(--fg);
-}
-
-.button .arr {
-  transition: transform var(--motion-fast) var(--ease-standard);
-}
-
-.button:hover .arr {
-  transform: translateX(2px);
-}
-
-/* The primary action carries a full-strength rule; the secondary one stays
-   faint until it is hovered. */
-.button--primary {
-  border-bottom-color: var(--fg);
-}
 
 /* Tech lists: a slash-separated run, the way a colophon is set. */
 .tags {
@@ -739,35 +713,11 @@ a:hover {
   min-width: 0;
 }
 
+/* Glass buttons need at least 8px between them or they melt together. */
 .nav__links {
   display: flex;
-  gap: var(--space-5);
-}
-
-.nav__link {
-  display: inline-flex;
   align-items: center;
-  padding-block: 13px;
-  min-height: 44px;
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  color: var(--fg-2);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    color var(--motion-fast) var(--ease-standard),
-    border-color var(--motion-fast) var(--ease-standard);
-}
-
-.nav__link:hover {
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.nav__link--active {
-  color: var(--fg);
-  border-bottom-color: var(--fg);
+  gap: var(--space-2);
 }
 
 /* Hero
@@ -917,36 +867,6 @@ a:hover {
   max-width: 36ch;
 }
 
-/* Hugs its own label: the aside is a flex column, so without this the jump
-   stretches to the column width and its underline draws a full-width line
-   with a strip of empty space under it. */
-.hero__jump {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: var(--space-2);
-  margin-block-start: var(--space-5);
-  padding-block-end: 2px;
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
-  color: var(--fg);
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-decoration: none;
-}
-
-.hero__jump:hover {
-  border-bottom-color: var(--fg);
-}
-
-.hero__jump .arr {
-  transition: transform var(--motion-fast) var(--ease-standard);
-}
-
-.hero__jump:hover .arr {
-  transform: translateY(2px);
-}
-
 /* Metric band: one column per metric, sized to its own content so the
    entries sit shoulder to shoulder instead of being stretched across the
    page, and separated by vertical hairlines. */
@@ -1005,6 +925,8 @@ a:hover {
 }
 
 .project-row {
+  position: relative;
+  isolation: isolate;
   display: grid;
   /* The last track sizes to its content, so the tags and links can never
      overrun the description column. */
@@ -1013,9 +935,21 @@ a:hover {
   align-items: baseline;
   padding-block: var(--space-6);
   border-bottom: 1px solid var(--rule);
-  transition:
-    background-color var(--motion-fast) var(--ease-standard),
-    opacity 200ms var(--ease-standard);
+  transition: opacity 200ms var(--ease-standard);
+}
+
+/* The row tint is an inset pill with rounded corners that match the glass
+   controls, and it stops short of the row hairlines. */
+.project-row::before {
+  content: '';
+  position: absolute;
+  inset: 4px -12px;
+  z-index: -1;
+  border-radius: 18px;
+  background-color: rgb(255 255 255 / 2%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 /* Hover is gated behind a real pointer. On a touch screen a tap leaves
@@ -1024,8 +958,8 @@ a:hover {
    neighbours then read as a selection until a reload. Keyboard focus gets the
    same tint through :focus-visible, which a mouse click never triggers. */
 @media (hover: hover) and (pointer: fine) {
-  .project-row:hover {
-    background-color: rgb(255 255 255 / 2%);
+  .project-row:hover::before {
+    opacity: 1;
   }
 
   /* Hovering the table dims every row except the one under the pointer (or
@@ -1038,8 +972,8 @@ a:hover {
   }
 }
 
-.project-row:has(:focus-visible) {
-  background-color: rgb(255 255 255 / 2%);
+.project-row:has(:focus-visible)::before {
+  opacity: 1;
 }
 
 .project-row__index {
@@ -1059,200 +993,9 @@ a:hover {
   color: var(--fg);
 }
 
-/* The title opens the menu, so it is a button wearing the title's clothes. */
-.project-row__trigger {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-row__trigger:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--fg-2);
-    text-underline-offset: 3px;
-  }
-}
-
-/* The menu, anchored under the title it belongs to. */
+/* The title is the trigger of the glass destination menu. */
 .project-row__title-wrap {
-  position: relative;
   min-width: 0;
-}
-
-/* Full-screen chooser
-   --------------------------------------------------------------------------
-   Opening a project raises a small window over the page: traffic lights in
-   the title bar, the question, then one rule per destination. Only the red
-   light does anything; the other two are scenery.
-   -------------------------------------------------------------------------- */
-
-.project-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: var(--space-6);
-  background: rgb(0 0 0 / 62%);
-  animation: project-overlay-in 200ms var(--ease-standard) both;
-}
-
-@keyframes project-overlay-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.project-overlay__window {
-  width: min(32rem, 100%);
-  max-height: calc(100vh - 2 * var(--space-6));
-  max-height: calc(100dvh - 2 * var(--space-6));
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 90%);
-  outline: none;
-  animation: project-window-in 220ms var(--ease-standard) both;
-}
-
-@keyframes project-window-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.project-overlay__titlebar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--rule);
-}
-
-.project-overlay__title {
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  color: var(--fg-2);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-/* Traffic lights. The colours are macOS's own. */
-.traffic-lights {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.traffic-light {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 22%);
-}
-
-.traffic-light--close {
-  background: #ff5f57;
-  cursor: pointer;
-}
-
-.traffic-light--min {
-  background: #febc2e;
-}
-
-.traffic-light--zoom {
-  background: #28c840;
-}
-
-/* The cross appears under the pointer, the way macOS draws it. */
-.traffic-light--close::after {
-  content: '×';
-  font-size: 9px;
-  line-height: 1;
-  color: rgb(0 0 0 / 55%);
-  opacity: 0;
-  transition: opacity var(--motion-fast) var(--ease-standard);
-}
-
-.traffic-light--close:hover::after,
-.traffic-light--close:focus-visible::after {
-  opacity: 1;
-}
-
-.project-overlay__body {
-  padding: var(--space-8) var(--space-6) var(--space-6);
-}
-
-.project-overlay__question {
-  margin-block-end: var(--space-6);
-  font-size: clamp(1.5rem, 3.4vw, 2rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--fg);
-  text-wrap: balance;
-}
-
-.project-overlay__options {
-  border-top: 1px solid var(--rule);
-}
-
-.project-overlay__option {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--rule);
-  color: var(--fg);
-  font-size: var(--text-base);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.project-overlay__option .arr {
-  color: var(--fg-2);
-  transition:
-    transform var(--motion-fast) var(--ease-standard),
-    color var(--motion-fast) var(--ease-standard);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-overlay__option:hover .arr {
-    transform: translateX(4px);
-    color: var(--fg);
-  }
-}
-
-.project-overlay__option:has(:focus-visible) .arr {
-  transform: translateX(4px);
-  color: var(--fg);
 }
 
 .project-row__summary {
@@ -1264,9 +1007,10 @@ a:hover {
 
 .project-row__aside {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .project-row__tags {
@@ -1276,47 +1020,6 @@ a:hover {
   letter-spacing: var(--tracking-label);
   color: var(--fg-2);
   white-space: nowrap;
-}
-
-.project-row__link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: var(--text-xs);
-  line-height: 1.6;
-  color: var(--fg-2);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-row__link:hover {
-    color: var(--fg);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
-
-.project-row__arrow {
-  display: inline-flex;
-  align-items: baseline;
-  color: var(--fg-2);
-  transition:
-    transform 200ms var(--ease-standard),
-    color 200ms var(--ease-standard);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-row:hover .project-row__arrow,
-  .project-row__arrow:hover {
-    transform: translate(2px, -2px);
-    color: var(--fg);
-  }
-}
-
-.project-row:has(:focus-visible) .project-row__arrow {
-  transform: translate(2px, -2px);
-  color: var(--fg);
 }
 
 /* About */
@@ -1534,72 +1237,27 @@ a:hover {
 }
 
 .contact__email {
-  margin-block-start: var(--space-2);
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  letter-spacing: var(--tracking-display);
-  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
-.contact__links {
-  display: grid;
-  width: 100%;
-  max-width: 32rem;
-  margin-block-start: var(--space-8);
-  border-top: 1px solid var(--rule);
-}
-
-.contact__links a {
+.contact__socials {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--rule);
-  color: var(--fg);
-  text-decoration: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
 }
 
-.contact__links a:hover {
-  text-decoration: none;
-}
-
-.contact__links a:hover .contact__label {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--fg-2);
-}
-
-.contact__label {
-  font-weight: 500;
-  color: var(--fg);
+.contact__socials img {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
 }
 
 .contact__handle {
   font-family: var(--font-label);
   font-size: var(--text-xs);
-  color: var(--fg-2);
-  text-align: right;
+  opacity: 0.65;
   overflow-wrap: anywhere;
-}
-
-.contact__profile {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-block-start: var(--space-4);
-  padding-block: 2px;
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
-  color: var(--fg);
-  text-decoration: none;
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-}
-
-.contact__profile:hover {
-  text-decoration: none;
-  border-bottom-color: var(--fg);
 }
 
 /* Footer
@@ -2069,9 +1727,9 @@ a:hover {
 @media (max-width: 639px) {
   :root {
     --hero-top: 22px;
-    /* The tight bar stays deliberately tight on a phone; the links already
-       scroll sideways on one row. */
-    --nav-height: 64px;
+    /* Two rows on a phone: the brand and toggle above, all three page links
+       below, so no link is clipped off the edge. */
+    --nav-height: 100px;
   }
 
   .container {
@@ -2119,28 +1777,40 @@ a:hover {
   }
 
   .nav__inner {
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+    row-gap: 0;
+    min-height: 0;
+    padding-block: 4px 6px;
   }
 
-  /* Keep every link reachable without a hamburger: the list scrolls sideways
-     on one row instead of wrapping the nav onto a second row. `min-width: 0`
-     lets it shrink so the bar stays put. The vertical padding and negative
-     margin give focus rings room inside the scroll container, which otherwise
-     clips them. */
+  .nav__brand {
+    order: 1;
+  }
+
+  .theme-toggle {
+    order: 2;
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav__menu {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  /* All three page links share the second row: no sideways scroll, no hidden
+     item, and each pill is a full 44px touch target with tighter padding so
+     even a 280px screen fits the row. */
   .nav__links {
-    gap: var(--space-4);
+    justify-content: space-between;
+    gap: var(--space-2);
     min-width: 0;
-    overflow-x: auto;
-    padding-block: 4px;
-    margin-block: -4px;
-    scrollbar-width: none;
-    /* Fade the right edge so a clipped row advertises its scrollability. */
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
   }
 
-  .nav__links::-webkit-scrollbar {
-    display: none;
+  .nav__links [data-glass-host] {
+    height: 44px;
+    padding-inline: 12px;
   }
 
   .metrics {
@@ -2217,17 +1887,6 @@ a:hover {
     flex-basis: 100%;
   }
 
-  .contact__email {
-    font-size: var(--text-xl);
-  }
-
-  .project-overlay {
-    padding: var(--space-4);
-  }
-
-  .project-overlay__body {
-    padding: var(--space-6) var(--space-5) var(--space-5);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2267,29 +1926,11 @@ a:hover {
    warm paper. The footer keeps its black, cobalt-lit base in both themes.
    ========================================================================== */
 
+/* The toggle is a keyed GlassButton; this class only pins it to the bar's end
+   and anchors the stacked icons. */
 .theme-toggle {
   position: relative;
   margin-inline-start: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: none;
-  color: var(--fg-2);
-  cursor: pointer;
-  transition:
-    color var(--motion-fast) var(--ease-standard),
-    border-color var(--motion-fast) var(--ease-standard),
-    background-color var(--motion-fast) var(--ease-standard);
-}
-
-.theme-toggle:hover {
-  color: var(--fg);
-  border-color: var(--fg-2);
 }
 
 /* Both glyphs render and sit stacked in the button; CSS cross-fades and turns
@@ -2383,16 +2024,16 @@ a:hover {
    limestone that underline takes the blueprint cobalt, and a focused control
    draws its ring in the same ink. */
 
-:root[data-theme='light'] a {
+:root[data-theme='light'] :where(a:not([data-glass-host]):not([data-glass-host] *)) {
   text-decoration-color: var(--accent);
 }
 
-:root[data-theme='light'] a:hover {
+:root[data-theme='light'] :where(a:not([data-glass-host]):not([data-glass-host] *):hover) {
   color: var(--accent-hover);
   text-decoration-color: currentColor;
 }
 
-:root[data-theme='light'] :where(a, button, [tabindex]):focus-visible {
+:root[data-theme='light'] :where(a, button, [tabindex]):not([data-glass-host], [data-glass-host] *, [data-glass-popup], [data-glass-popup] *):focus-visible {
   outline-color: var(--accent);
 }
 
@@ -2406,50 +2047,12 @@ a:hover {
   color: #141619;
 }
 
-:root[data-theme='light'] .button,
-:root[data-theme='light'] .hero__jump,
-:root[data-theme='light'] .contact__profile {
-  border-bottom-color: rgb(20 22 25 / 30%);
-}
-
-:root[data-theme='light'] .button--primary {
-  border-bottom-color: var(--fg);
-}
-
 :root[data-theme='light'] .tags li + li::before {
   color: rgb(20 22 25 / 28%);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme='light'] .project-row:hover {
-    background-color: rgb(20 22 25 / 3%);
-  }
-}
-
-:root[data-theme='light'] .project-row:has(:focus-visible) {
+:root[data-theme='light'] .project-row::before {
   background-color: rgb(20 22 25 / 3%);
-}
-
-/* Light theme: the chooser — a putty page over a carbon scrim -------------- */
-
-:root[data-theme='light'] .project-overlay {
-  background: rgb(20 22 25 / 40%);
-}
-
-:root[data-theme='light'] .project-overlay__window {
-  background: var(--surface);
-  border-color: var(--rule);
-  box-shadow: 0 30px 60px -20px rgb(20 22 25 / 45%);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme='light'] .project-overlay__option:hover {
-    background: rgb(20 22 25 / 4%);
-  }
-}
-
-:root[data-theme='light'] .project-overlay__option:has(:focus-visible) {
-  background: rgb(20 22 25 / 4%);
 }
 
 /* Light theme: 404 — the glitch flash is carbon ink, not white ------------- */
@@ -2494,13 +2097,21 @@ html.is-theme-switching *::after {
 /* 8. Mobile optimisation ======================================================
    Touch targets and text rendering. Theme-agnostic. */
 
-/* Coarse pointers get real buttons, not 28px text strips. */
-@media (pointer: coarse) {
-  .button,
-  .button--primary,
-  .hero__jump,
-  .contact__profile {
+/* Every glass control within reach of a finger gets a 44px row: the small
+   pills are 32-40px by default, which is too short to tap reliably. */
+@media (max-width: 639px), (pointer: coarse) {
+  .nav__links [data-glass-host],
+  .theme-toggle,
+  .hero [data-glass-host],
+  .project-row [data-glass-host],
+  .contact [data-glass-host],
+  .not-found [data-glass-host] {
     min-height: 44px;
-    align-items: center;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    min-width: 44px;
   }
 }
+

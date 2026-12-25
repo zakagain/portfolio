@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { CSSProperties, ReactNode } from 'react'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { hero, metrics, profile } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -67,12 +68,19 @@ export function Hero() {
             ))}
           </p>
 
-          <Link className="hero__jump" to={hero.jump.to}>
-            {hero.jump.label}
-            <span className="arr" aria-hidden="true">
-              ↓
-            </span>
-          </Link>
+          <GlassButton
+            asChild
+            size="md"
+            material="tinted"
+            className="mt-5 self-start bg-[var(--surface)] text-[var(--fg)]"
+            icon={
+              <span className="arr" aria-hidden="true">
+                ↓
+              </span>
+            }
+          >
+            <Link to={hero.jump.to}>{hero.jump.label}</Link>
+          </GlassButton>
         </div>
       </div>
 

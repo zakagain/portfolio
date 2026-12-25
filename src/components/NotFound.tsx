@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { useGlitch } from '../hooks/useGlitch'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -41,12 +42,22 @@ export function NotFound() {
       </pre>
 
       <div className="not-found__actions">
-        <Link className="button button--primary" to="/">
-          Back to home
-        </Link>
-        <Link className="button" to="/work/">
-          See my work
-        </Link>
+        <GlassButton
+          asChild
+          size="lg"
+          material="tinted"
+          className="bg-[var(--fg)] text-[var(--bg)]"
+        >
+          <Link to="/">Back to home</Link>
+        </GlassButton>
+        <GlassButton
+          asChild
+          size="lg"
+          material="tinted"
+          className="bg-[var(--surface)] text-[var(--fg)]"
+        >
+          <Link to="/work/">See my work</Link>
+        </GlassButton>
       </div>
     </div>
   )
