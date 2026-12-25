@@ -15,7 +15,9 @@ if (!container) {
 
 const app = (
   <StrictMode>
-    <BrowserRouter>
+    {/* Synchronous route updates: the Sweep view transition on the hero slide
+        needs the next page rendered before it takes its picture. */}
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>

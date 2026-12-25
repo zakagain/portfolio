@@ -867,6 +867,16 @@ a[data-glass-host] {
   max-width: 36ch;
 }
 
+/* The slide-to-confirm track is the hero's one call to action. The wrapper
+   leaves room for the thumb's shadow and pulls back so the track lines up
+   with the abstract above it (and with the container gutter on a phone). */
+.hero__slide {
+  width: calc(100% + 20px);
+  max-width: 21.25rem;
+  margin: var(--space-3) 0 0 -10px;
+  padding: 8px 10px 14px;
+}
+
 /* Metric band: one column per metric, sized to its own content so the
    entries sit shoulder to shoulder instead of being stretched across the
    page, and separated by vertical hairlines. */

@@ -1,6 +1,9 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
+import { useNavigate } from 'react-router-dom'
 import type { CSSProperties, ReactNode } from 'react'
-import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm'
+import { pullPage, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 import { hero, metrics, profile } from '../data/portfolio'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -28,6 +31,26 @@ function linkOrcaSystems(text: string): ReactNode {
 
 export function Hero() {
   usePageMeta('/')
+  const navigate = useNavigate()
+  const slide = useRef<HTMLDivElement>(null)
+
+  // The page leans in as the thumb is pulled. What it returns stops it.
+  useEffect(() => {
+    const control = slide.current?.querySelector('[data-glass-value]')
+    if (control) return pullPage(control)
+  }, [])
+
+  const openWork = () => {
+    const work = Promise.resolve()
+    const change = () => {
+      // The new route must be rendered before the view transition takes its picture.
+      flushSync(() => navigate(hero.jump.to))
+    }
+    const control = slide.current?.querySelector('[data-glass-value]')
+    if (!control || !sweepPage({ ...sweepFrom(control), work, change })) void work.then(change)
+    // The slide stays pending until the page has been handed over.
+    return work
+  }
 
   return (
     <div className="container hero">
@@ -68,19 +91,18 @@ export function Hero() {
             ))}
           </p>
 
-          <GlassButton
-            asChild
-            size="md"
-            material="tinted"
-            className="mt-5 self-start bg-[var(--surface)] text-[var(--fg)]"
-            icon={
-              <span className="arr" aria-hidden="true">
-                ↓
-              </span>
-            }
-          >
-            <Link to={hero.jump.to}>{hero.jump.label}</Link>
-          </GlassButton>
+          {/* Room for the thumb's shadow: the page leans in around this box. */}
+          <div ref={slide} data-sweep-keep="" className="hero__slide">
+            <GlassSlideToConfirm
+              size="md"
+              fillClassName="bg-[var(--fg)] text-[var(--bg)]"
+              pendingLabel="Opening work"
+              successLabel="Opening work"
+              onConfirm={openWork}
+            >
+              {hero.jump.label}
+            </GlassSlideToConfirm>
+          </div>
         </div>
       </div>
 
