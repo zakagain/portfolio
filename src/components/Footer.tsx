@@ -121,9 +121,7 @@ export function Footer({ route }: { route: string }) {
                 loading="lazy"
               />
               <span>Noiz</span>
-              <span className="arr" aria-hidden="true">
-                ↗
-              </span>
+              <span aria-hidden="true">↗</span>
             </a>
           </li>
           <li>

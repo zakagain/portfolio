@@ -1,7 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
-import type { CSSProperties, ReactNode } from 'react'
 import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm'
 import { pullPage, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 import { hero, metrics, profile } from '../data/portfolio'

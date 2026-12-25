@@ -13,7 +13,7 @@
    --------------------------------------------------------------------------
    1. Design tokens (change these first — the whole site re-themes from here)
    2. Base + layout primitives
-   3. Shared bits (labels, links, buttons, page headers)
+   3. Shared bits (labels, links, focus, page headers)
    4. Components (nav, hero, work, about, skills, timeline, contact, 404)
    5. Animation keyframes
    6. Responsive tweaks
@@ -24,8 +24,8 @@
 
 :root {
   /* Surfaces. A matte architectural charcoal sheet: every block sits on the
-     page plane and is separated with hairlines rather than boxes. The one
-     raised thing is the project chooser, which sits on `--surface`. */
+     page plane and is separated with hairlines rather than boxes. Inactive
+     glass controls sit on `--surface`. */
   --bg: #0e1014;
   --surface: #15181f;
   /* Top-down ambient sheen on <main>: one hue, like soft overhead studio light
@@ -1916,24 +1916,15 @@ a[data-glass-host] {
   .hero__char {
     animation: none;
   }
-
-  /* Keep the font swap, drop the movement. */
-  .letter,
-  .letter:hover {
-    transition: none;
-  }
-
-  .letter:hover {
-    transform: none;
-  }
 }
 
 /* 7. Theme toggle + the light theme (warm editorial cream) ==================
    The toggle is theme-agnostic. The light theme re-inks every token the same
    way the dark theme does, only on warm alabaster instead of black: espresso
-   ink, oat surfaces and sand hairlines. Nothing is glossed, frosted or
-   gradient-filled — the light theme is the same editorial sheet, printed on
-   warm paper. The footer keeps its black, cobalt-lit base in both themes.
+   ink, oat surfaces and sand hairlines. The page sheet stays flat and printed;
+   glass controls take their colour from the tokens and re-ink with it. The
+   footer keeps its black, cobalt-lit base in dark; the light theme re-inks it
+   to limestone.
    ========================================================================== */
 
 /* The toggle is a keyed GlassButton; this class only pins it to the bar's end
@@ -1979,8 +1970,8 @@ a[data-glass-host] {
 /* Light theme: re-ink the tokens -------------------------------------------
    Warm stone and cobalt-blue: limestone paper, putty surfaces, warm stone
    hairlines, carbon ink and one blueprint accent. The whole site — nav,
-   tables, timelines, chooser, the lot — re-themes from these values, so there
-   is no second material system to keep in step. */
+   tables, timelines, glass controls, the lot — re-themes from these values, so
+   there is no second material system to keep in step. */
 
 :root[data-theme='light'] {
   color-scheme: light;
@@ -1989,7 +1980,7 @@ a[data-glass-host] {
   --bg: #f7f6f2;
   /* The dark sheen is dark only: light stays one flat printed sheet. */
   --page-sheen: none;
-  /* Putty / travertine for the one raised surface (the project chooser). */
+  /* Putty / travertine behind inactive glass controls. */
   --surface: #efece6;
 
   /* Deep carbon ink and a cool slate-taupe for metadata. */
@@ -2048,9 +2039,8 @@ a[data-glass-host] {
 }
 
 /* Light theme: selection and the white hairlines ---------------------------
-   The base sheet underlines a few things with white at 30% (buttons, the hero
-   jump, the contact profile, the tags separator, the row hover). On limestone
-   those vanish, so they are re-inked with carbon ink at the same strength. */
+   The tags separator and row-hover tint are white in dark. On limestone those
+   vanish, so they are re-inked with carbon ink at the same strength. */
 
 :root[data-theme='light'] ::selection {
   background: #dfddd6;

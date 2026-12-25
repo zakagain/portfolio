@@ -45,7 +45,7 @@ export function Projects() {
                 <h2 className="project-row__title">
                   {project.links.length > 0 ? (
                     <GlassDropdownMenu>
-                      <GlassDropdownMenuTrigger className="project-row__trigger">
+                      <GlassDropdownMenuTrigger>
                         {project.title}
                       </GlassDropdownMenuTrigger>
                       <GlassDropdownMenuContent align="start">
@@ -56,7 +56,7 @@ export function Projects() {
                             onSelect={() => openLink(link)}
                           >
                             {link.label}
-                            <span className="arr ml-auto opacity-60" aria-hidden="true">
+                            <span className="ml-auto opacity-60" aria-hidden="true">
                               ↗
                             </span>
                           </GlassDropdownMenuItem>
