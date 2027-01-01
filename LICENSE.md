@@ -1,4 +1,4 @@
-# Copyright Zakariya Khalid (c) 2027
+# Copyright Zakariya Khalid (c) 2026-2027
 
 ## All Rights Reserved.
 

@@ -89,7 +89,7 @@ export function Footer({ route }: { route: string }) {
     >
       <div className="container footer__inner">
         <p className="footer__copy">
-          © {year} {profile.name}. All rights reserved.
+          © 2026-{year} {profile.name}. All rights reserved.
         </p>
         <ul className="footer__links">
           {socials.map((social) => (
